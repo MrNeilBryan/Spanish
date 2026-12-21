@@ -29,6 +29,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: 120px;
     }
 
     header {
@@ -68,7 +69,7 @@
     main {
       max-width: 980px;
       margin: 24px auto;
-      padding: 0 16px 60px;
+      padding: 0 16px;
       display: grid;
       grid-template-columns: 1fr 310px;
       gap: 20px;
@@ -178,8 +179,8 @@
     .voice-panel select { flex: 1; min-width: 180px; }
 
     .story-body {
-      font-size: 1.15rem;
-      line-height: 1.95;
+      font-size: 1.18rem;
+      line-height: 2;
       margin-top: 16px;
     }
     .story-body.listen-first {
@@ -198,12 +199,11 @@
     .word {
       cursor: pointer;
       border-radius: 4px;
-      padding: 1px 2px;
+      padding: 1px 3px;
       transition: background 0.12s;
+      display: inline-block;
     }
-    .word:hover {
-      background: #e2e8f0;
-    }
+    .word:hover { background: #e2e8f0; }
     .word.saved {
       background: var(--green-soft);
       color: var(--green);
@@ -217,21 +217,35 @@
     }
 
     .tooltip-box {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, calc(100vw - 24px));
       background: #0f172a;
       color: #fff;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-top: 16px;
+      border-radius: 14px;
+      padding: 14px 18px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+      z-index: 9999;
     }
     .tooltip-box.visible { display: flex; }
-    .tooltip-word { font-size: 1.15rem; font-weight: 700; }
-    .tooltip-trans { color: #fde68a; font-size: 0.98rem; margin-top: 2px; }
+    .tooltip-word { font-size: 1.2rem; font-weight: 700; text-transform: lowercase; }
+    .tooltip-trans { color: #fde68a; font-size: 1.02rem; margin-top: 2px; font-weight: 600; }
     .tooltip-note { font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
+    .tooltip-actions { display: flex; align-items: center; gap: 8px; }
+    .tooltip-close {
+      background: transparent;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 7px 10px;
+    }
+    .tooltip-close:hover { background: #1e293b; color: #fff; }
 
     .vocab-list {
       display: flex;
@@ -281,8 +295,8 @@
         <span class="badge">ESPAÑOL DE ESPAÑA (es-ES)</span>
       </div>
       <div class="controls" style="margin:0;">
-        <button id="btnGenerate" class="secondary">Generate New Story</button>
-        <button id="btnDownload">Download HTML</button>
+        <select id="librarySelect" aria-label="Choose a story from the library"></select>
+        <button id="btnGenerate" class="secondary">Next Story</button>
       </div>
     </div>
   </header>
@@ -318,15 +332,6 @@
 
         <div class="story-body" id="storyBody"></div>
 
-        <div class="tooltip-box" id="tooltipBox">
-          <div>
-            <div class="tooltip-word" id="tooltipWord"></div>
-            <div class="tooltip-trans" id="tooltipTrans"></div>
-            <div class="tooltip-note" id="tooltipNote"></div>
-          </div>
-          <button id="btnSaveWord" class="primary">Save Word</button>
-        </div>
-
         <div class="discuss-box" id="discussBox">
           <h3>Language Island Speaking Practice</h3>
           <p>Read these questions aloud (or answer them with your AI/italki tutor) using your saved words:</p>
@@ -339,161 +344,228 @@
       <div class="card">
         <h3>Saved Vocabulary (<span id="vocabCount">0</span>)</h3>
         <p style="font-size:0.83rem; color:var(--muted); margin:0 0 8px;">
-          Saved words are highlighted in green and recycled automatically when you generate a new story.
+          Saved words are highlighted in green and recycled into every story you open from the library.
         </p>
         <div class="vocab-list" id="vocabList"></div>
       </div>
     </aside>
   </main>
 
+  <div class="tooltip-box" id="tooltipBox" role="status" aria-live="polite">
+    <div>
+      <div class="tooltip-word" id="tooltipWord"></div>
+      <div class="tooltip-trans" id="tooltipTrans"></div>
+      <div class="tooltip-note" id="tooltipNote"></div>
+    </div>
+    <div class="tooltip-actions">
+      <button id="btnSaveWord" class="primary">Save Word</button>
+      <button id="btnCloseTooltip" class="tooltip-close" aria-label="Close translation">×</button>
+    </div>
+  </div>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const DICT = {
-        "cada": "each / every",
-        "mañana": "morning / tomorrow",
-        "martín": "Martín (name)",
-        "camina": "walks",
-        "por": "through / by / for",
-        "el": "the (masc.)",
-        "barrio": "neighbourhood",
-        "de": "of / from",
-        "chamberí": "Chamberí (Madrid district)",
-        "en": "in / on / at",
-        "madrid": "Madrid",
-        "siempre": "always",
-        "entra": "enters / goes into",
-        "a": "to / at",
-        "la": "the (fem.)",
-        "misma": "same",
-        "cafetería": "café",
-        "pequeña": "small",
-        "y": "and",
-        "pide": "orders / asks for",
-        "un": "a / an (masc.)",
-        "café": "coffee",
-        "con": "with",
-        "leche": "milk",
-        "zumo": "juice (Spain)",
-        "naranja": "orange",
-        "natural": "fresh / natural",
-        "se": "himself / herself (reflexive)",
-        "sienta": "sits down",
-        "junto": "next to",
-        "ventana": "window",
-        "saca": "takes out",
-        "su": "his / her / your",
-        "ordenador": "computer / laptop (Spain)",
-        "mientras": "while",
-        "revisa": "checks / reviews",
-        "los": "the (masc. pl.)",
-        "mensajes": "messages",
-        "del": "of the / from the",
-        "móvil": "mobile phone (Spain)",
-        "hoy": "today",
-        "sin": "without",
-        "embargo": "however (sin embargo)",
-        "camarera": "waitress",
-        "le": "to him / to her",
-        "sonríe": "smiles",
-        "dice": "says",
-        "que": "that / which",
-        "hay": "there is / there are",
-        "una": "a / an (fem.)",
-        "tarta": "cake",
-        "recién": "freshly / just",
-        "hecha": "made",
-        "decide": "decides",
-        "probarla": "to try it",
-        "antes": "before",
-        "empezar": "to start / begin",
-        "trabajar": "to work",
-        "al": "to the",
-        "salir": "to leave / go out",
-        "aire": "air",
-        "fresco": "cool / fresh",
-        "sol": "sun",
-        "brilla": "shines",
-        "sobre": "over / on",
-        "las": "the (fem. pl.)",
-        "calles": "streets",
-        "tranquilas": "quiet / calm",
-        "sabe": "knows",
-        "es": "is",
-        "buen": "good",
-        "día": "day",
-        "para": "for / in order to",
-        "hablar": "to speak",
-        "español": "Spanish",
-        "gente": "people",
-        "real": "real",
-        "tarde": "afternoon / late",
-        "paseo": "walk / stroll",
-        "plaza": "square",
-        "amigos": "friends",
-        "quedan": "meet up (Spain)",
-        "tomar": "to have (a drink/food)",
-        "caña": "small draft beer (Spain)",
-        "tapas": "tapas / small plates",
-        "metro": "metro / underground",
-        "llega": "arrives",
-        "pronto": "soon / early",
-        "billete": "ticket (Spain)",
-        "viaje": "trip / journey",
-        "coche": "car (Spain)",
-        "semana": "week",
-        "ciudad": "city",
-        "también": "also / too",
-        "pero": "but",
-        "porque": "because",
-        "muy": "very",
-        "más": "more",
-        "todo": "all / everything",
-        "todos": "everyone / all",
-        "otra": "another / other",
-        "otro": "another / other",
-        "vez": "time (occasion)",
-        "después": "after / afterwards",
-        "cuando": "when",
-        "donde": "where",
-        "como": "like / as / how",
-        "este": "this (masc.)",
-        "esta": "this (fem.)",
-        "aquí": "here",
-        "allí": "there",
-        "ahora": "now",
-        "nunca": "never",
-        "entre": "between / among",
-        "desde": "from / since",
-        "hasta": "until / up to",
-        "no": "no / not",
-        "sí": "yes",
-        "lo": "it / the (neuter)",
-        "me": "me / myself",
-        "te": "you / yourself",
-        "nos": "us / ourselves"
+        "a": "to / at", "abrir": "to open", "ahora": "now", "aire": "air", "al": "to the",
+        "algo": "something", "allí": "there", "amigos": "friends", "antes": "before",
+        "aquí": "here", "arroz": "rice", "ave": "high-speed train (Spain)", "ayer": "yesterday",
+        "bar": "bar", "barcelona": "Barcelona", "barrio": "neighbourhood", "bien": "well / good",
+        "bilbao": "Bilbao", "billete": "ticket (Spain)", "brilla": "shines", "brillan": "shine",
+        "buen": "good", "buena": "good (fem.)", "cada": "each / every", "café": "coffee",
+        "cafetería": "café", "calle": "street", "calles": "streets", "calor": "heat / warmth",
+        "camarera": "waitress", "camarero": "waiter", "camina": "walks", "casa": "home / house",
+        "caña": "small draft beer (Spain)", "cena": "dinner", "centro": "city centre",
+        "chamberí": "Chamberí (Madrid district)", "ciudad": "city", "coche": "car (Spain)",
+        "como": "like / as / how", "compra": "buys", "con": "with", "cuenta": "bill / check",
+        "cuando": "when", "decide": "decides", "de": "of / from", "del": "of the / from the",
+        "después": "after / afterwards", "donde": "where", "dos": "two", "día": "day",
+        "el": "the (masc.)", "embargo": "however (sin embargo)", "empezar": "to start / begin",
+        "en": "in / on / at", "encanta": "loves (me encanta)", "entra": "enters / goes into",
+        "entre": "between / among", "es": "is", "español": "Spanish", "estación": "station",
+        "esta": "this (fem.)", "este": "this (masc.)", "está": "is (location/state)",
+        "fresco": "cool / fresh", "frío": "cold", "gente": "people", "gracias": "thank you",
+        "grande": "big / large", "gusta": "likes", "hablar": "to speak", "hace": "does / makes / weather is",
+        "hasta": "until / up to", "hay": "there is / there are", "hecha": "made", "hoy": "today",
+        "junto": "next to", "la": "the (fem.)", "las": "the (fem. pl.)", "le": "to him / to her",
+        "leche": "milk", "libro": "book", "llega": "arrives", "lleva": "carries / takes",
+        "lluvia": "rain", "lo": "it / the (neuter)", "los": "the (masc. pl.)", "luego": "then / later",
+        "madrid": "Madrid", "maleta": "suitcase", "mañana": "morning / tomorrow", "me": "me / myself",
+        "mensaje": "message", "mensajes": "messages", "mercado": "market", "mesa": "table",
+        "metro": "metro / underground", "mientras": "while", "mira": "looks at / checks",
+        "misma": "same", "mochila": "backpack", "muy": "very", "más": "more", "móvil": "mobile phone (Spain)",
+        "naranja": "orange", "natural": "fresh / natural", "no": "no / not", "noche": "night / evening",
+        "nos": "us / ourselves", "nunca": "never", "oficina": "office", "ordenador": "computer / laptop (Spain)",
+        "otra": "another / other", "otro": "another / other", "paella": "paella", "pan": "bread",
+        "para": "for / in order to", "paraguas": "umbrella", "parque": "park", "paseo": "walk / stroll",
+        "pequeña": "small", "pero": "but", "pide": "orders / asks for", "pintxos": "Basque tapas / pintxos",
+        "playa": "beach", "plaza": "square", "poco": "a little", "por": "through / by / for",
+        "porque": "because", "precio": "price", "probarla": "to try it", "pronto": "soon / early",
+        "puente": "bridge / long weekend (Spain)", "que": "that / which", "quedan": "meet up (Spain)",
+        "quiere": "wants", "real": "real", "recién": "freshly / just", "revisa": "checks / reviews",
+        "ríen": "laugh", "sabe": "knows", "saca": "takes out", "sale": "leaves / goes out",
+        "salir": "to leave / go out", "se": "himself / herself (reflexive)", "semana": "week",
+        "sevilla": "Seville", "siempre": "always", "sienta": "sits down", "sin": "without",
+        "sobre": "over / on / about", "sol": "sun", "sonríe": "smiles", "su": "his / her / your",
+        "sábado": "Saturday", "sí": "yes", "también": "also / too", "tapas": "tapas / small plates",
+        "tarde": "afternoon / late", "tarta": "cake", "te": "you / yourself", "terraza": "outdoor terrace",
+        "tiene": "has", "todo": "all / everything", "todos": "everyone / all", "tomar": "to have (a drink/food)",
+        "tomates": "tomatoes", "trabajar": "to work", "trabajo": "work / job", "tranquila": "quiet / calm",
+        "tranquilas": "quiet / calm", "tren": "train", "un": "a / an (masc.)", "una": "a / an (fem.)",
+        "valencia": "Valencia", "ventana": "window", "verse": "to see each other", "vez": "time (occasion)",
+        "viaje": "trip / journey", "vuelve": "returns", "volver": "to return / do again", "y": "and",
+        "zumo": "juice (Spain)"
       };
 
       const onlineCache = {};
 
-      const STARTER_STORY = {
-        title: "Un café en Chamberí",
-        meta: "Madrid • Level A2/B1 • Tap any word to translate & save",
-        sentences: [
-          "Cada mañana, Martín camina por el barrio de Chamberí en Madrid.",
-          "Siempre entra a la misma cafetería pequeña y pide un café con leche y un zumo de naranja natural.",
-          "Se sienta junto a la ventana y saca su ordenador mientras revisa los mensajes del móvil.",
-          "Hoy, sin embargo, la camarera le sonríe y le dice que hay una tarta recién hecha.",
-          "Martín decide probarla antes de empezar a trabajar.",
-          "Al salir, el aire fresco y el sol brillan sobre las calles tranquilas.",
-          "Sabe que cada día es un buen día para hablar español con gente real."
-        ],
-        questions: [
-          "¿Dónde toma café Martín cada mañana?",
-          "¿Qué pide siempre en la cafetería?",
-          "¿Qué hace con su ordenador y su móvil?",
-          "¿Qué le dice la camarera hoy?"
-        ]
-      };
+      const STORY_LIBRARY = [
+        {
+          id: "chamberi",
+          title: "Un café en Chamberí",
+          location: "Madrid",
+          level: "A2/B1",
+          sentences: [
+            "Cada mañana, Martín camina por el barrio de Chamberí en Madrid.",
+            "Siempre entra a la misma cafetería pequeña y pide un café con leche y un zumo de naranja natural.",
+            "Se sienta junto a la ventana y saca su ordenador mientras revisa los mensajes del móvil.",
+            "Hoy, sin embargo, la camarera le sonríe y le dice que hay una tarta recién hecha.",
+            "Martín decide probarla antes de empezar a trabajar.",
+            "Al salir, el aire fresco y el sol brillan sobre las calles tranquilas.",
+            "Sabe que cada día es un buen día para hablar español con gente real."
+          ],
+          questions: [
+            "¿Dónde toma café Martín cada mañana?",
+            "¿Qué pide siempre en la cafetería?",
+            "¿Qué le dice la camarera hoy?"
+          ]
+        },
+        {
+          id: "plaza",
+          title: "Una tarde en la plaza",
+          location: "Madrid",
+          level: "A2",
+          build: (w) => [
+            "Cada tarde, Sofía sale de casa y camina hasta la plaza del barrio.",
+            `Lleva su ${w[0]} en la mochila y mira un mensaje en el ${w[1]}.`,
+            `Cuando llega, se sienta con amigos para tomar un ${w[2]} frío y hablar sobre la semana.`,
+            "Todos se ríen porque la calle está muy tranquila hoy.",
+            "Después, quedan para volver a verse mañana por la mañana."
+          ],
+          questions: [
+            "¿Adónde camina Sofía cada tarde?",
+            "¿Qué hace con sus amigos en la plaza?",
+            "¿Cuándo quedan para volver a verse?"
+          ]
+        },
+        {
+          id: "ave",
+          title: "En el tren AVE",
+          location: "Madrid → Barcelona",
+          level: "A2/B1",
+          build: (w) => [
+            "Luis llega pronto a la estación para tomar el tren AVE hacia Barcelona.",
+            `Tiene el billete en el ${w[1]} y guarda una maleta pequeña junto a su asiento.`,
+            `Durante el viaje, abre su ${w[0]} para revisar el trabajo y pide un ${w[2]} en la cafetería.`,
+            "Por la ventana mira el sol sobre los campos antes de llegar a la ciudad.",
+            "El viaje es muy rápido y tranquilo."
+          ],
+          questions: [
+            "¿Adónde viaja Luis en el tren AVE?",
+            "¿Dónde lleva el billete?",
+            "¿Qué hace durante el viaje?"
+          ]
+        },
+        {
+          id: "sevilla",
+          title: "Tapas en Sevilla",
+          location: "Sevilla",
+          level: "A2",
+          build: (w) => [
+            "Por la noche, el calor baja un poco en Sevilla y la gente sale a la terraza.",
+            "Ana y sus amigos quedan en un bar pequeño en el centro.",
+            `Piden una caña, un ${w[2]} y dos tapas para compartir.`,
+            `Antes de volver a casa, Ana hace una foto de la plaza con su ${w[1]} y apunta ${w[0]} en una lista.`,
+            "Cuando llega la cuenta, todos dicen gracias al camarero."
+          ],
+          questions: [
+            "¿Dónde quedan Ana y sus amigos por la noche?",
+            "¿Qué piden en la terraza?",
+            "¿Qué hace Ana antes de volver a casa?"
+          ]
+        },
+        {
+          id: "valencia",
+          title: "Domingo en la playa",
+          location: "Valencia",
+          level: "A2",
+          build: (w) => [
+            "El sábado por la mañana, Elena da un paseo cerca de la playa en Valencia.",
+            "El sol brilla mucho y el aire del mar es muy fresco.",
+            `Se sienta en una mesa al sol para leer un libro y tomar un ${w[2]}.`,
+            `A mediodía, llegan sus amigos para comer paella y hablar de ${w[0]} y ${w[1]}.`,
+            "Para Elena, este es el mejor día de la semana."
+          ],
+          questions: [
+            "¿Qué tiempo hace en Valencia?",
+            "¿Qué come Elena con sus amigos a mediodía?",
+            "¿Por qué le gusta tanto ese día?"
+          ]
+        },
+        {
+          id: "bilbao",
+          title: "Lluvia y pintxos",
+          location: "Bilbao",
+          level: "A2/B1",
+          build: (w) => [
+            "Hoy en Bilbao hace un poco de frío y hay lluvia en la calle.",
+            "Carlos lleva su paraguas y camina deprisa hacia el centro.",
+            `Entra en un bar caliente donde siempre hay pintxos recién hechos y un buen ${w[2]}.`,
+            `Saca su ${w[1]} para avisar a sus amigos y también deja su ${w[0]} en la mesa.`,
+            "Después de una hora, el sol vuelve a salir sobre el puente."
+          ],
+          questions: [
+            "¿Qué lleva Carlos por la lluvia?",
+            "¿Dónde entra para entrar en calor?",
+            "¿Qué pasa después de una hora?"
+          ]
+        },
+        {
+          id: "mercado",
+          title: "De compras en el mercado",
+          location: "Barcelona",
+          level: "A2",
+          build: (w) => [
+            "Cada semana, Clara va al mercado de su barrio en Barcelona.",
+            "Le encanta hablar con la gente y preguntar el precio de los tomates y el pan.",
+            `Hoy compra también un ${w[2]} natural para el desayuno de mañana.`,
+            `Antes de pagar, revisa la lista en su ${w[1]} y recuerda que necesita ${w[0]}.`,
+            "Vuelve a casa muy contenta con todo en la mochila."
+          ],
+          questions: [
+            "¿Por qué le gusta ir al mercado a Clara?",
+            "¿Qué compra para el desayuno?",
+            "¿Dónde lleva la lista de la compra?"
+          ]
+        },
+        {
+          id: "oficina",
+          title: "Un lunes en la oficina",
+          location: "Madrid",
+          level: "A2/B1",
+          build: (w) => [
+            "El lunes empieza temprano en la oficina del centro.",
+            `Javier enciende su ${w[0]} y responde todos los mensajes importantes.`,
+            `A las once, hace una pausa con una compañera para tomar un café y un ${w[2]}.`,
+            `Su ${w[1]} suena cuando llega una buena noticia sobre el viaje de la próxima semana.`,
+            "Al terminar el trabajo, todos salen juntos a dar un paseo."
+          ],
+          questions: [
+            "¿Qué hace Javier al empezar el lunes?",
+            "¿Qué toma durante la pausa de las once?",
+            "¿Qué hacen todos al terminar el trabajo?"
+          ]
+        }
+      ];
 
       let savedVocab = [
         { word: "ordenador", translation: "computer / laptop (Spain)" },
@@ -501,11 +573,11 @@
         { word: "zumo", translation: "juice (Spain)" }
       ];
 
-      let currentStory = STARTER_STORY;
+      let currentIndex = 0;
+      let currentStory = null;
       let selectedWord = null;
       let isListenFirst = false;
 
-      // Audio state
       const synth = window.speechSynthesis || null;
       let voices = [];
       let isPlaying = false;
@@ -514,7 +586,7 @@
       let fallbackTimer = null;
       let visualMode = false;
 
-      // Elements
+      const librarySelect = document.getElementById("librarySelect");
       const storyTitle = document.getElementById("storyTitle");
       const storyMeta = document.getElementById("storyMeta");
       const storyBody = document.getElementById("storyBody");
@@ -535,10 +607,47 @@
       const tooltipTrans = document.getElementById("tooltipTrans");
       const tooltipNote = document.getElementById("tooltipNote");
       const btnSaveWord = document.getElementById("btnSaveWord");
+      const btnCloseTooltip = document.getElementById("btnCloseTooltip");
       const vocabList = document.getElementById("vocabList");
       const vocabCount = document.getElementById("vocabCount");
       const btnGenerate = document.getElementById("btnGenerate");
-      const btnDownload = document.getElementById("btnDownload");
+
+      function populateLibrary() {
+        librarySelect.innerHTML = "";
+        STORY_LIBRARY.forEach((s, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = `${i + 1}. ${s.title} (${s.location})`;
+          librarySelect.appendChild(opt);
+        });
+      }
+
+      function getRecycledWords() {
+        const list = savedVocab.map(v => v.word);
+        return [
+          list[0] || "ordenador",
+          list[1] || "móvil",
+          list[2] || "zumo"
+        ];
+      }
+
+      function loadStory(index) {
+        stopPlayback();
+        currentIndex = ((index % STORY_LIBRARY.length) + STORY_LIBRARY.length) % STORY_LIBRARY.length;
+        librarySelect.value = String(currentIndex);
+        const tpl = STORY_LIBRARY[currentIndex];
+        const recycled = getRecycledWords();
+        currentStory = {
+          title: tpl.title,
+          meta: `${tpl.location} • Level ${tpl.level} • Recycled: ${recycled.join(", ")}`,
+          sentences: tpl.build ? tpl.build(recycled) : tpl.sentences,
+          questions: tpl.questions
+        };
+        currentSentenceIdx = 0;
+        progressBar.style.width = "0%";
+        renderStory();
+        statusLine.textContent = `Loaded story ${currentIndex + 1} of ${STORY_LIBRARY.length}.`;
+      }
 
       function normalizeWord(raw) {
         return raw.toLowerCase().replace(/[^a-záéíóúüñ]/gi, "");
@@ -548,28 +657,47 @@
         return savedVocab.some(v => v.word === cleanWord);
       }
 
-      async function lookupTranslation(cleanWord) {
+      function showTranslation(cleanWord) {
+        tooltipBox.classList.add("visible");
+        tooltipWord.textContent = cleanWord;
+        btnSaveWord.textContent = isSaved(cleanWord) ? "Saved" : "Save Word";
+        btnSaveWord.disabled = isSaved(cleanWord);
+
         if (DICT[cleanWord]) {
-          return { text: DICT[cleanWord], source: "Built-in ES-ES dictionary" };
+          selectedWord = { word: cleanWord, translation: DICT[cleanWord] };
+          tooltipTrans.textContent = DICT[cleanWord];
+          tooltipNote.textContent = "Built-in ES-ES dictionary";
+          return;
         }
         if (onlineCache[cleanWord]) {
-          return { text: onlineCache[cleanWord], source: "Cached translation" };
+          selectedWord = { word: cleanWord, translation: onlineCache[cleanWord] };
+          tooltipTrans.textContent = onlineCache[cleanWord];
+          tooltipNote.textContent = "Cached translation";
+          return;
         }
-        try {
-          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanWord)}&langpair=es-ES|en`;
-          const res = await fetch(url);
-          if (res.ok) {
-            const data = await res.json();
+
+        selectedWord = { word: cleanWord, translation: "" };
+        tooltipTrans.textContent = "Looking up translation…";
+        tooltipNote.textContent = "";
+
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanWord)}&langpair=es-ES|en`)
+          .then(res => (res.ok ? res.json() : null))
+          .then(data => {
             const trans = data && data.responseData && data.responseData.translatedText;
             if (trans && trans.toLowerCase() !== cleanWord) {
               onlineCache[cleanWord] = trans;
-              return { text: trans, source: "MyMemory ES-ES → EN" };
+              selectedWord = { word: cleanWord, translation: trans };
+              tooltipTrans.textContent = trans;
+              tooltipNote.textContent = "MyMemory ES-ES → EN";
+            } else {
+              tooltipTrans.textContent = "No translation found — tap Save to add manually";
+              tooltipNote.textContent = "Not in local dictionary";
             }
-          }
-        } catch (err) {
-          // Offline or blocked inside iframe
-        }
-        return { text: "Translation unavailable offline — tap Save to add", source: "Not in local dictionary" };
+          })
+          .catch(() => {
+            tooltipTrans.textContent = "Offline — no translation available";
+            tooltipNote.textContent = "Not in local dictionary";
+          });
       }
 
       function renderStory() {
@@ -583,8 +711,7 @@
           sSpan.className = "sentence" + (isPlaying && sIdx === currentSentenceIdx ? " active" : "");
           sSpan.dataset.idx = String(sIdx);
 
-          const tokens = sent.split(/(\s+)/);
-          tokens.forEach(tok => {
+          sent.split(/(\s+)/).forEach(tok => {
             if (/^\s+$/.test(tok)) {
               sSpan.appendChild(document.createTextNode(tok));
             } else {
@@ -592,23 +719,12 @@
               const wSpan = document.createElement("span");
               wSpan.className = "word" + (clean && isSaved(clean) ? " saved" : "");
               wSpan.textContent = tok;
-              wSpan.addEventListener("click", async (e) => {
+              wSpan.addEventListener("click", (e) => {
                 e.stopPropagation();
                 if (!clean) return;
                 document.querySelectorAll(".word.selected").forEach(el => el.classList.remove("selected"));
                 wSpan.classList.add("selected");
-
-                tooltipBox.classList.add("visible");
-                tooltipWord.textContent = clean;
-                tooltipTrans.textContent = "Translating…";
-                tooltipNote.textContent = "";
-                btnSaveWord.textContent = isSaved(clean) ? "Saved" : "Save Word";
-                btnSaveWord.disabled = isSaved(clean);
-
-                const result = await lookupTranslation(clean);
-                selectedWord = { word: clean, translation: result.text };
-                tooltipTrans.textContent = result.text;
-                tooltipNote.textContent = result.source;
+                showTranslation(clean);
               });
               sSpan.appendChild(wSpan);
             }
@@ -618,9 +734,7 @@
           storyBody.appendChild(document.createTextNode(" "));
         });
 
-        discussQuestions.innerHTML = currentStory.questions
-          .map(q => `<p>• ${q}</p>`)
-          .join("");
+        discussQuestions.innerHTML = currentStory.questions.map(q => `<p>• ${q}</p>`).join("");
       }
 
       function renderVocab() {
@@ -644,13 +758,22 @@
         });
       }
 
+      librarySelect.addEventListener("change", () => loadStory(Number(librarySelect.value)));
+      btnGenerate.addEventListener("click", () => loadStory(currentIndex + 1));
+
       btnSaveWord.addEventListener("click", () => {
         if (!selectedWord || isSaved(selectedWord.word)) return;
-        savedVocab.push({ word: selectedWord.word, translation: selectedWord.translation });
+        const trans = selectedWord.translation || tooltipTrans.textContent;
+        savedVocab.push({ word: selectedWord.word, translation: trans });
         btnSaveWord.textContent = "Saved";
         btnSaveWord.disabled = true;
         renderVocab();
         renderStory();
+      });
+
+      btnCloseTooltip.addEventListener("click", () => {
+        tooltipBox.classList.remove("visible");
+        document.querySelectorAll(".word.selected").forEach(el => el.classList.remove("selected"));
       });
 
       btnListenFirst.addEventListener("click", () => {
@@ -669,11 +792,8 @@
         }
       });
 
-      btnDiscuss.addEventListener("click", () => {
-        discussBox.classList.toggle("visible");
-      });
+      btnDiscuss.addEventListener("click", () => discussBox.classList.toggle("visible"));
 
-      // Voice loading
       function loadVoices() {
         if (!synth) {
           voiceSelect.innerHTML = `<option value="">SpeechSynthesis not supported</option>`;
@@ -700,9 +820,7 @@
 
       if (synth) {
         loadVoices();
-        if (typeof synth.onvoiceschanged !== "undefined") {
-          synth.onvoiceschanged = loadVoices;
-        }
+        if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices;
       } else {
         loadVoices();
       }
@@ -724,9 +842,7 @@
         isPlaying = false;
         visualMode = false;
         clearTimeout(fallbackTimer);
-        if (synth) {
-          try { synth.cancel(); } catch (e) {}
-        }
+        if (synth) { try { synth.cancel(); } catch (e) {} }
         btnPlay.textContent = "Play";
         document.querySelectorAll(".sentence.active").forEach(el => el.classList.remove("active"));
       }
@@ -761,13 +877,9 @@
         }
         highlightSentence(idx);
 
-        if (!synth || visualMode) {
-          advanceVisual();
-          return;
-        }
+        if (!synth || visualMode) { advanceVisual(); return; }
 
-        const text = currentStory.sentences[idx];
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(currentStory.sentences[idx]);
         currentUtterance = utter;
         utter.lang = "es-ES";
         utter.rate = parseFloat(speedSelect.value) || 1;
@@ -779,7 +891,7 @@
         fallbackTimer = setTimeout(() => {
           if (!started && isPlaying) {
             visualMode = true;
-            statusLine.textContent = "Audio blocked by preview iframe — switched to Visual Read-Along. Download HTML to hear es-ES audio.";
+            statusLine.textContent = "Audio blocked by preview iframe — switched to Visual Read-Along.";
             advanceVisual();
           }
         }, 1200);
@@ -811,18 +923,12 @@
       }
 
       btnPlay.addEventListener("click", () => {
-        if (isPlaying) {
-          stopPlayback();
-          statusLine.textContent = "Paused.";
-          return;
-        }
+        if (isPlaying) { stopPlayback(); statusLine.textContent = "Paused."; return; }
         isPlaying = true;
         visualMode = false;
         btnPlay.textContent = "Pause";
         statusLine.textContent = "Starting playback…";
-        if (synth) {
-          try { synth.cancel(); } catch (e) {}
-        }
+        if (synth) { try { synth.cancel(); } catch (e) {} }
         setTimeout(() => speakSentence(currentSentenceIdx), 50);
       });
 
@@ -843,10 +949,7 @@
       });
 
       btnTestAudio.addEventListener("click", () => {
-        if (!synth) {
-          statusLine.textContent = "SpeechSynthesis is not available in this browser.";
-          return;
-        }
+        if (!synth) { statusLine.textContent = "SpeechSynthesis is not available in this browser."; return; }
         try {
           synth.cancel();
           const u = new SpeechSynthesisUtterance("¡Hola! Vamos a leer una historia en español.");
@@ -855,52 +958,16 @@
           if (chosen) u.voice = chosen;
           statusLine.textContent = "Testing audio…";
           u.onstart = () => { statusLine.textContent = "Audio is working!"; };
-          u.onerror = () => { statusLine.textContent = "Audio blocked — open the downloaded HTML in Safari, Chrome, or Edge."; };
+          u.onerror = () => { statusLine.textContent = "Audio blocked — open index.html directly in Safari, Chrome, or Edge."; };
           synth.speak(u);
         } catch (e) {
           statusLine.textContent = "Audio failed to start.";
         }
       });
 
-      btnGenerate.addEventListener("click", () => {
-        stopPlayback();
-        const words = savedVocab.slice(0, 3).map(v => v.word);
-        const w1 = words[0] || "ordenador";
-        const w2 = words[1] || "móvil";
-        const w3 = words[2] || "zumo";
-        currentStory = {
-          title: "Una tarde en la plaza",
-          meta: `Madrid • Recycled words: ${words.join(", ") || "ordenador, móvil, zumo"}`,
-          sentences: [
-            "Cada tarde, Sofía sale de casa y camina hasta la plaza del barrio.",
-            `Lleva su ${w1} en la mochila y mira un mensaje en el ${w2}.`,
-            `Cuando llega, se sienta con amigos para tomar un ${w3} frío y hablar sobre la semana.`,
-            "Todos se ríen porque la calle está muy tranquila hoy.",
-            "Después, quedan para volver a verse mañana por la mañana."
-          ],
-          questions: [
-            "¿Adónde camina Sofía cada tarde?",
-            `¿Qué hace con ${w1} y ${w2}?`,
-            "¿Qué toman ella y sus amigos en la plaza?"
-          ]
-        };
-        currentSentenceIdx = 0;
-        progressBar.style.width = "0%";
-        renderStory();
-        statusLine.textContent = "New story generated using your saved vocabulary.";
-      });
-
-      btnDownload.addEventListener("click", () => {
-        const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "CastellanoFlow.html";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-
+      populateLibrary();
       renderVocab();
-      renderStory();
+      loadStory(0);
     });
   </script>
 </body>
