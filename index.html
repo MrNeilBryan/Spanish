@@ -6,1313 +6,696 @@
   <title>CastellanoFlow — European Spanish StoryLearning</title>
   <style>
     :root {
-      --bg: #faf7f2;
-      --bg-alt: #f2ece1;
-      --surface: #ffffff;
-      --surface-muted: #f5f2eb;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --border: #e5dfd3;
-      --accent: #c2410c;
-      --accent-hover: #9a3412;
-      --accent-soft: #fff7ed;
-      --accent-border: #fed7aa;
-      --gold-soft: #fef3c7;
-      --gold-border: #f59e0b;
-      --gold-text: #92400e;
-      --green: #047857;
-      --green-soft: #ecfdf5;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-soft: #fef2f2;
+      --gold: #d97706;
+      --gold-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
     }
 
-    body.dark {
-      --bg: #0f172a;
-      --bg-alt: #1e293b;
-      --surface: #1e293b;
-      --surface-muted: #0f172a;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --accent: #ea580c;
-      --accent-hover: #f97316;
-      --accent-soft: rgba(234, 88, 12, 0.16);
-      --accent-border: rgba(251, 146, 60, 0.35);
-      --gold-soft: rgba(245, 158, 11, 0.16);
-      --gold-border: #fbbf24;
-      --gold-text: #fde68a;
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1.6;
     }
 
-    /* Header */
-    .app-header {
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 10;
     }
-    body.dark .app-header {
-      background: rgba(15, 23, 42, 0.92);
-    }
-
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0.75rem 1rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #c2410c, #ea580c);
-      color: #fff;
-      font-family: Georgia, "Times New Roman", serif;
+      gap: 10px;
       font-weight: 700;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-sm);
+      font-size: 1.15rem;
     }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      background: var(--bg-alt);
-      padding: 0.25rem;
-      border-radius: 12px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.45rem 0.85rem;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
     .badge {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.68rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.1rem 0.42rem;
+      padding: 3px 8px;
       border-radius: 999px;
-      min-width: 18px;
-      text-align: center;
+      letter-spacing: 0.02em;
     }
 
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
     }
-
-    /* Main Container */
-    .container {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
-      flex: 1;
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
     }
 
-    .card-pad {
-      padding: 1.25rem;
-    }
-
-    /* Story Generator Bar */
-    .gen-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .gen-info h2 {
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .gen-info p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
-
-    .gen-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: var(--gold-soft);
-      color: var(--gold-text);
-      border: 1px solid var(--accent-border);
-    }
-
-    .btn {
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 0.55rem 0.95rem;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all 0.15s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    .btn-dark {
-      background: #1e293b;
-      color: #fff;
-    }
-    body.dark .btn-dark {
-      background: var(--accent);
-    }
-    .btn-dark:hover:not(:disabled) {
-      opacity: 0.92;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-outline:hover:not(:disabled) {
-      background: var(--surface-muted);
-    }
-
-    .btn-soft {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    /* Story Header */
-    .story-header {
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-muted);
-    }
-
-    .story-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .tag-muted {
-      background: var(--bg-alt);
-      color: var(--text-muted);
-    }
-
-    .subtabs {
-      display: inline-flex;
-      background: var(--bg-alt);
-      padding: 0.2rem;
-      border-radius: 9px;
-      gap: 0.2rem;
-    }
-
-    .subtab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.32rem 0.7rem;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .subtab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
+    h2, h3 { margin: 0 0 10px; }
     .story-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.75rem;
-      line-height: 1.25;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .story-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
-    }
-
-    .story-tip {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    /* Audio Control Bar */
-    .audio-bar {
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .audio-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .audio-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .speed-group {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.15rem;
-      gap: 0.15rem;
-    }
-
-    .speed-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.35rem 0.52rem;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .speed-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .voice-panel {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .voice-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .voice-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .voice-select {
-      flex: 1;
-      min-width: 180px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      padding: 8px 13px;
       border-radius: 8px;
-      padding: 0.42rem 0.6rem;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.secondary {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: #bfdbfe;
+    }
+    button.active-toggle {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: #fcd34d;
     }
 
-    .progress-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      color: var(--text);
     }
 
-    .progress-track {
-      flex: 1;
-      height: 7px;
-      background: var(--border);
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
+      margin: 10px 0 6px;
     }
-
-    .progress-fill {
+    .progress-bar {
       height: 100%;
       width: 0%;
       background: var(--accent);
-      border-radius: 999px;
       transition: width 0.25s ease;
     }
-
-    .status-text {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 58%;
+    .status-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 18px;
     }
 
-    .notice-box {
+    .voice-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-text);
-      font-size: 0.78rem;
-      line-height: 1.4;
+      font-size: 0.83rem;
     }
+    .voice-panel select { flex: 1; min-width: 180px; }
 
-    /* Story Body */
-    .story-panel {
-      position: relative;
-      padding: 1.5rem;
-    }
-
-    .story-text {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.18rem;
+    .story-body {
+      font-size: 1.15rem;
       line-height: 1.95;
-      color: var(--text);
-      transition: filter 0.3s ease;
+      margin-top: 16px;
     }
-
-    .story-text p {
-      margin-bottom: 1.25rem;
-    }
-
-    .story-text.blurred {
-      filter: blur(8px);
+    .story-body.listen-first {
+      filter: blur(7px);
       user-select: none;
-      pointer-events: none;
+      cursor: pointer;
     }
-
-    .sentence-span {
+    .sentence {
+      padding: 2px 4px;
       border-radius: 6px;
-      padding: 2px 3px;
-      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.2s;
     }
-
-    .sentence-span.active-sentence {
-      background-color: rgba(234, 88, 12, 0.14);
-      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.16);
+    .sentence.active {
+      background: var(--gold-soft);
     }
-
-    body.dark .sentence-span.active-sentence {
-      background-color: rgba(251, 146, 60, 0.22);
-      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.28);
-    }
-
-    .word-token {
-      display: inline-block;
+    .word {
       cursor: pointer;
       border-radius: 4px;
-      padding: 0 1px;
-      transition: background-color 0.12s ease;
+      padding: 1px 2px;
+      transition: background 0.12s;
+    }
+    .word:hover {
+      background: #e2e8f0;
+    }
+    .word.saved {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+      border-bottom: 2px solid #86efac;
+    }
+    .word.selected {
+      background: var(--blue-soft);
+      color: var(--blue);
+      outline: 2px solid #93c5fd;
     }
 
-    .word-token:hover {
-      background-color: rgba(194, 65, 12, 0.16);
-    }
-
-    .word-token.saved-word {
-      border-bottom: 2px solid var(--gold-border);
-      background-color: var(--gold-soft);
-    }
-
-    .word-token.selected-word {
-      background-color: rgba(194, 65, 12, 0.28);
-    }
-
-    .blind-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 5;
-    }
-
-    .blind-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
-      max-width: 340px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
-    }
-
-    .blind-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .blind-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .translation-box {
-      margin-top: 1.25rem;
-      padding-top: 1.15rem;
-      border-top: 1px dashed var(--border);
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .translation-box p {
-      margin-bottom: 0.75rem;
-    }
-
-    .grammar-note {
-      margin-top: 1.25rem;
-      padding: 0.95rem 1.1rem;
+    .tooltip-box {
+      background: #0f172a;
+      color: #fff;
       border-radius: 12px;
-      background: var(--gold-soft);
-      border: 1px solid var(--accent-border);
-      font-size: 0.84rem;
-      color: var(--gold-text);
-    }
-
-    /* Discuss Panel */
-    .discuss-panel {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .prompt-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .prompt-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
-      color: var(--text);
-      padding: 0.55rem 0.8rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.15s ease;
-    }
-    .prompt-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      max-height: 280px;
-      overflow-y: auto;
-      padding: 0.5rem 0;
-    }
-
-    .bubble {
-      max-width: 85%;
-      padding: 0.65rem 0.9rem;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .bubble-tutor {
-      align-self: flex-start;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-top-left-radius: 4px;
-    }
-
-    .bubble-user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-      border-top-right-radius: 4px;
-    }
-
-    .chat-input-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .text-input {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--surface-muted);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.88rem;
-    }
-
-    /* Vocab Grid */
-    .vocab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .vocab-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .vocab-word {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .vocab-trans {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-
-    .vocab-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .vocab-foot {
-      display: flex;
+      padding: 14px 16px;
+      margin-top: 16px;
+      display: none;
       align-items: center;
       justify-content: space-between;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .tooltip-box.visible { display: flex; }
+    .tooltip-word { font-size: 1.15rem; font-weight: 700; }
+    .tooltip-trans { color: #fde68a; font-size: 0.98rem; margin-top: 2px; }
+    .tooltip-note { font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
 
-    /* Popover */
-    .popover {
-      position: fixed;
-      z-index: 50;
-      width: 260px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      padding: 0.9rem;
-    }
-
-    .popover-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .popover-word {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .popover-trans {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
-    .popover-note {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 0.7rem;
-    }
-
-    /* Toast */
-    .toast-container {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
+    .vocab-list {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      pointer-events: none;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 360px;
+      overflow-y: auto;
     }
+    .vocab-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .vocab-item strong { color: var(--accent); }
+    .vocab-remove {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 1rem;
+    }
+    .vocab-remove:hover { color: var(--accent); background: transparent; }
 
-    .toast {
-      background: #1e293b;
-      color: #fff;
-      padding: 0.55rem 1rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      text-align: center;
+    .discuss-box {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      display: none;
     }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 640px) {
-      .story-title {
-        font-size: 1.45rem;
-      }
-      .story-text {
-        font-size: 1.06rem;
-      }
-      .status-text {
-        max-width: 100%;
-      }
-      .progress-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.35rem;
-      }
-    }
+    .discuss-box.visible { display: block; }
+    .discuss-box p { margin: 6px 0; font-size: 0.92rem; }
   </style>
 </head>
 <body>
-
-  <header class="app-header">
+  <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo">Ñ</div>
-        <div>
-          <div class="brand-title">CastellanoFlow</div>
-          <div class="brand-sub">StoryLearning · Español de España</div>
-        </div>
+        <span>CastellanoFlow</span>
+        <span class="badge">ESPAÑOL DE ESPAÑA (es-ES)</span>
       </div>
-
-      <nav class="nav-tabs" aria-label="Main Navigation">
-        <button id="tab-studio" class="tab-btn active" type="button">Story Studio</button>
-        <button id="tab-vocab" class="tab-btn" type="button">
-          My Vocab <span id="vocab-badge" class="badge">3</span>
-        </button>
-      </nav>
-
-      <button id="btn-theme" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button>
+      <div class="controls" style="margin:0;">
+        <button id="btnGenerate" class="secondary">Generate New Story</button>
+        <button id="btnDownload">Download HTML</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- STUDIO VIEW -->
-    <section id="view-studio">
+  <main>
+    <section>
+      <div class="card">
+        <div class="story-title" id="storyTitle">Un café en Chamberí</div>
+        <div class="story-meta" id="storyMeta">Madrid • Level A2/B1 • Tap any word to translate &amp; save</div>
 
-      <!-- Story Generator Card -->
-      <div class="card card-pad">
-        <div class="gen-bar">
-          <div class="gen-info">
-            <h2>Personalized Story Generator</h2>
-            <p>Strictly <strong>español de España</strong>. Automatically recycles your saved vocabulary words.</p>
-          </div>
-          <div class="gen-actions">
-            <span id="recycle-pill" class="pill">3 saved words ready</span>
-            <button id="btn-generate" class="btn btn-primary" type="button">✦ Generate New Story</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Active Story Card -->
-      <article class="card">
-        <div class="story-header">
-          <div class="story-meta">
-            <div class="meta-tags">
-              <span id="story-level" class="tag">A2</span>
-              <span id="story-topic" class="tag tag-muted">Everyday Life in Madrid</span>
-              <span id="story-recycled" class="tag tag-muted"></span>
-            </div>
-            <div class="subtabs">
-              <button id="subtab-read" class="subtab-btn active" type="button">Read &amp; Listen</button>
-              <button id="subtab-discuss" class="subtab-btn" type="button">Discuss This Story</button>
-            </div>
-          </div>
-          <h1 id="story-title" class="story-title">Un café en Chamberí</h1>
-          <p class="story-tip">Tap any word to translate &amp; save it. Use Listen-First Mode to train your ear before reading.</p>
+        <div class="controls">
+          <button id="btnPlay" class="primary">Play</button>
+          <button id="btnStop">Stop</button>
+          <button id="btnRestart">Restart</button>
+          <select id="speedSelect" aria-label="Playback speed">
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+          </select>
+          <button id="btnListenFirst">Listen-First: Off</button>
+          <button id="btnDiscuss">Discuss Story</button>
         </div>
 
-        <!-- Audio Controls Bar -->
-        <div class="audio-bar">
-          <div class="audio-row">
-            <div class="audio-controls">
-              <button id="btn-play" class="btn btn-dark" type="button">▶ Play (es-ES)</button>
-              <button id="btn-stop" class="btn btn-outline" type="button" disabled>■ Stop</button>
-              <button id="btn-restart" class="btn btn-outline" type="button">↺ Restart</button>
-              <div class="speed-group" role="group" aria-label="Playback speed">
-                <button class="speed-btn" type="button" data-speed="0.75">0.75x</button>
-                <button class="speed-btn" type="button" data-speed="0.9">0.9x</button>
-                <button class="speed-btn active" type="button" data-speed="1.0">1.0x</button>
-                <button class="speed-btn" type="button" data-speed="1.15">1.15x</button>
-              </div>
-            </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="status-line" id="statusLine">Ready. Click Play or tap any word to translate it.</div>
 
-            <div class="audio-controls">
-              <button id="btn-blind" class="btn btn-outline" type="button">Listen-First Mode</button>
-              <button id="btn-translate" class="btn btn-outline" type="button">Show English</button>
-            </div>
-          </div>
-
-          <!-- Voice Picker & Diagnostic Status -->
-          <div class="voice-panel">
-            <div class="voice-row">
-              <label for="voice-select" class="voice-label">Voice</label>
-              <select id="voice-select" class="voice-select">
-                <option value="">Detecting browser voices...</option>
-              </select>
-              <button id="btn-test-audio" class="btn btn-soft" type="button">🔊 Test Audio</button>
-              <button id="btn-download" class="btn btn-outline" type="button">⬇ Download HTML</button>
-            </div>
-
-            <div class="progress-row">
-              <div class="progress-track">
-                <div id="audio-progress" class="progress-fill"></div>
-              </div>
-              <span id="voice-status" class="status-text">Ready to play.</span>
-            </div>
-
-            <div id="audio-notice" class="notice-box hidden">
-              <span id="audio-notice-text"></span>
-            </div>
-          </div>
+        <div class="voice-panel">
+          <label for="voiceSelect"><strong>Voice:</strong></label>
+          <select id="voiceSelect"><option value="">Loading voices…</option></select>
+          <button id="btnTestAudio">Test Audio</button>
         </div>
 
-        <!-- Read & Listen Panel -->
-        <div id="panel-read" class="story-panel">
-          <div id="blind-overlay" class="blind-overlay hidden">
-            <div class="blind-card">
-              <h3>Listen-First Mode Active</h3>
-              <p>Press <strong>Play (es-ES)</strong> above and listen once or twice before reading. When you're ready, reveal the text.</p>
-              <button id="btn-reveal" class="btn btn-primary" type="button">Reveal Story Text</button>
-            </div>
-          </div>
+        <div class="story-body" id="storyBody"></div>
 
-          <div id="story-body" class="story-text"></div>
-
-          <div id="translation-box" class="translation-box hidden">
-            <strong>English Translation</strong>
-            <div id="story-translation" style="margin-top:0.5rem;"></div>
-          </div>
-
-          <div class="grammar-note">
-            <strong>Castilian Note (Español de España):</strong>
-            <span id="story-note"></span>
-          </div>
-        </div>
-
-        <!-- Discuss This Story Panel -->
-        <div id="panel-discuss" class="discuss-panel hidden">
+        <div class="tooltip-box" id="tooltipBox">
           <div>
-            <h3 style="font-size:1rem; margin-bottom:0.25rem;">Language Island Speaking Practice</h3>
-            <p style="font-size:0.82rem; color:var(--text-muted);">
-              Practice speaking out loud about <strong id="discuss-title">Un café en Chamberí</strong> using the same vocabulary you just read. Pick a prompt below to begin:
-            </p>
+            <div class="tooltip-word" id="tooltipWord"></div>
+            <div class="tooltip-trans" id="tooltipTrans"></div>
+            <div class="tooltip-note" id="tooltipNote"></div>
           </div>
-
-          <div id="prompt-list" class="prompt-list"></div>
-
-          <div id="chat-box" class="chat-box"></div>
-
-          <div class="chat-input-row">
-            <input id="discuss-input" class="text-input" type="text" placeholder="Escribe tu respuesta en español de España..." />
-            <button id="btn-send" class="btn btn-primary" type="button">Send</button>
-          </div>
+          <button id="btnSaveWord" class="primary">Save Word</button>
         </div>
-      </article>
-    </section>
 
-    <!-- VOCAB BANK VIEW -->
-    <section id="view-vocab" class="hidden">
-      <div class="card card-pad">
-        <div class="gen-bar">
-          <div class="gen-info">
-            <h2>My Vocabulary Bank</h2>
-            <p>Every saved word is highlighted in your stories and recycled into newly generated stories.</p>
-          </div>
-          <div class="gen-actions">
-            <input id="manual-word" class="text-input" type="text" placeholder="Add Spanish word..." style="max-width:190px;" />
-            <button id="btn-add-word" class="btn btn-primary" type="button">+ Add</button>
-          </div>
+        <div class="discuss-box" id="discussBox">
+          <h3>Language Island Speaking Practice</h3>
+          <p>Read these questions aloud (or answer them with your AI/italki tutor) using your saved words:</p>
+          <div id="discussQuestions"></div>
         </div>
       </div>
-
-      <div id="vocab-grid" class="vocab-grid"></div>
     </section>
+
+    <aside>
+      <div class="card">
+        <h3>Saved Vocabulary (<span id="vocabCount">0</span>)</h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin:0 0 8px;">
+          Saved words are highlighted in green and recycled automatically when you generate a new story.
+        </p>
+        <div class="vocab-list" id="vocabList"></div>
+      </div>
+    </aside>
   </main>
-
-  <!-- Inline Tap-to-Translate Popover -->
-  <div id="word-popover" class="popover hidden" role="dialog" aria-label="Word translation">
-    <div class="popover-head">
-      <span id="pop-word" class="popover-word"></span>
-      <button id="pop-close" class="icon-btn" type="button" style="width:26px;height:26px;font-size:0.75rem;">✕</button>
-    </div>
-    <div id="pop-trans" class="popover-trans"></div>
-    <div id="pop-note" class="popover-note"></div>
-    <div style="display:flex; gap:0.45rem;">
-      <button id="pop-speak" class="btn btn-outline" type="button" title="Pronounce word">🔊</button>
-      <button id="pop-save" class="btn btn-primary" type="button" style="flex:1;">Save Word</button>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container"></div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // ==================== SINGLE CLEAN STATE OBJECT ====================
-      const state = {
-        isPlaying: false,
-        isPaused: false,
-        currentIndex: 0,
-        sentences: [],
-        speed: 1.0,
-        visualMode: false,
-        timerId: null,
-        watchdogId: null,
-        startDelayId: null,
-        currentUtterance: null,
-        voices: [],
-        selectedVoice: null,
-        blindMode: false,
-        showTranslation: false,
-        activePopoverWord: null,
-        storyIndex: 0
+      const DICT = {
+        "cada": "each / every",
+        "mañana": "morning / tomorrow",
+        "martín": "Martín (name)",
+        "camina": "walks",
+        "por": "through / by / for",
+        "el": "the (masc.)",
+        "barrio": "neighbourhood",
+        "de": "of / from",
+        "chamberí": "Chamberí (Madrid district)",
+        "en": "in / on / at",
+        "madrid": "Madrid",
+        "siempre": "always",
+        "entra": "enters / goes into",
+        "a": "to / at",
+        "la": "the (fem.)",
+        "misma": "same",
+        "cafetería": "café",
+        "pequeña": "small",
+        "y": "and",
+        "pide": "orders / asks for",
+        "un": "a / an (masc.)",
+        "café": "coffee",
+        "con": "with",
+        "leche": "milk",
+        "zumo": "juice (Spain)",
+        "naranja": "orange",
+        "natural": "fresh / natural",
+        "se": "himself / herself (reflexive)",
+        "sienta": "sits down",
+        "junto": "next to",
+        "ventana": "window",
+        "saca": "takes out",
+        "su": "his / her / your",
+        "ordenador": "computer / laptop (Spain)",
+        "mientras": "while",
+        "revisa": "checks / reviews",
+        "los": "the (masc. pl.)",
+        "mensajes": "messages",
+        "del": "of the / from the",
+        "móvil": "mobile phone (Spain)",
+        "hoy": "today",
+        "sin": "without",
+        "embargo": "however (sin embargo)",
+        "camarera": "waitress",
+        "le": "to him / to her",
+        "sonríe": "smiles",
+        "dice": "says",
+        "que": "that / which",
+        "hay": "there is / there are",
+        "una": "a / an (fem.)",
+        "tarta": "cake",
+        "recién": "freshly / just",
+        "hecha": "made",
+        "decide": "decides",
+        "probarla": "to try it",
+        "antes": "before",
+        "empezar": "to start / begin",
+        "trabajar": "to work",
+        "al": "to the",
+        "salir": "to leave / go out",
+        "aire": "air",
+        "fresco": "cool / fresh",
+        "sol": "sun",
+        "brilla": "shines",
+        "sobre": "over / on",
+        "las": "the (fem. pl.)",
+        "calles": "streets",
+        "tranquilas": "quiet / calm",
+        "sabe": "knows",
+        "es": "is",
+        "buen": "good",
+        "día": "day",
+        "para": "for / in order to",
+        "hablar": "to speak",
+        "español": "Spanish",
+        "gente": "people",
+        "real": "real",
+        "tarde": "afternoon / late",
+        "paseo": "walk / stroll",
+        "plaza": "square",
+        "amigos": "friends",
+        "quedan": "meet up (Spain)",
+        "tomar": "to have (a drink/food)",
+        "caña": "small draft beer (Spain)",
+        "tapas": "tapas / small plates",
+        "metro": "metro / underground",
+        "llega": "arrives",
+        "pronto": "soon / early",
+        "billete": "ticket (Spain)",
+        "viaje": "trip / journey",
+        "coche": "car (Spain)",
+        "semana": "week",
+        "ciudad": "city",
+        "también": "also / too",
+        "pero": "but",
+        "porque": "because",
+        "muy": "very",
+        "más": "more",
+        "todo": "all / everything",
+        "todos": "everyone / all",
+        "otra": "another / other",
+        "otro": "another / other",
+        "vez": "time (occasion)",
+        "después": "after / afterwards",
+        "cuando": "when",
+        "donde": "where",
+        "como": "like / as / how",
+        "este": "this (masc.)",
+        "esta": "this (fem.)",
+        "aquí": "here",
+        "allí": "there",
+        "ahora": "now",
+        "nunca": "never",
+        "entre": "between / among",
+        "desde": "from / since",
+        "hasta": "until / up to",
+        "no": "no / not",
+        "sí": "yes",
+        "lo": "it / the (neuter)",
+        "me": "me / myself",
+        "te": "you / yourself",
+        "nos": "us / ourselves"
       };
 
-      const synth = (typeof window !== "undefined" && "speechSynthesis" in window)
-        ? window.speechSynthesis
-        : null;
+      const onlineCache = {};
 
-      // ==================== VOCABULARY & DICTIONARY ====================
-      const vocabBank = [
-        { word: "ordenador", translation: "computer / laptop", note: "European Spanish (vs. 'computadora' in LatAm)", count: 1 },
-        { word: "móvil", translation: "mobile phone", note: "European Spanish (vs. 'celular' in LatAm)", count: 1 },
-        { word: "zumo", translation: "juice", note: "European Spanish (vs. 'jugo' in LatAm)", count: 1 }
+      const STARTER_STORY = {
+        title: "Un café en Chamberí",
+        meta: "Madrid • Level A2/B1 • Tap any word to translate & save",
+        sentences: [
+          "Cada mañana, Martín camina por el barrio de Chamberí en Madrid.",
+          "Siempre entra a la misma cafetería pequeña y pide un café con leche y un zumo de naranja natural.",
+          "Se sienta junto a la ventana y saca su ordenador mientras revisa los mensajes del móvil.",
+          "Hoy, sin embargo, la camarera le sonríe y le dice que hay una tarta recién hecha.",
+          "Martín decide probarla antes de empezar a trabajar.",
+          "Al salir, el aire fresco y el sol brillan sobre las calles tranquilas.",
+          "Sabe que cada día es un buen día para hablar español con gente real."
+        ],
+        questions: [
+          "¿Dónde toma café Martín cada mañana?",
+          "¿Qué pide siempre en la cafetería?",
+          "¿Qué hace con su ordenador y su móvil?",
+          "¿Qué le dice la camarera hoy?"
+        ]
+      };
+
+      let savedVocab = [
+        { word: "ordenador", translation: "computer / laptop (Spain)" },
+        { word: "móvil", translation: "mobile phone (Spain)" },
+        { word: "zumo", translation: "juice (Spain)" }
       ];
 
-      const dict = {
-        "café": { t: "coffee / café", n: "Masculine: el café." },
-        "mañana": { t: "morning / tomorrow", n: "Cada mañana = every morning." },
-        "lucía": { t: "Lucía (proper name)", n: "Common Spanish name." },
-        "barrio": { t: "neighborhood / district", n: "Chamberí is a classic Madrid barrio." },
-        "chamberí": { t: "Chamberí", n: "Central neighborhood in Madrid." },
-        "madrid": { t: "Madrid", n: "Capital of Spain." },
-        "trabaja": { t: "works (trabajar)", n: "3rd person singular present." },
-        "casa": { t: "home / house", n: "Desde casa = from home." },
-        "prefiere": { t: "prefers (preferir)", n: "Stem-changing verb (e → ie)." },
-        "escribir": { t: "to write", n: "Infinitive verb." },
-        "correos": { t: "emails", n: "Short for correos electrónicos." },
-        "ordenador": { t: "computer / laptop", n: "Strictly European Spanish." },
-        "ventana": { t: "window", n: "Junto a la ventana = by the window." },
-        "camarero": { t: "waiter", n: "Feminine: camarera." },
-        "sonrisa": { t: "smile", n: "Con una sonrisa = with a smile." },
-        "zumo": { t: "juice", n: "Zumo de naranja = orange juice (Spain)." },
-        "naranja": { t: "orange", n: "Natural = freshly squeezed." },
-        "espera": { t: "waits (esperar)", n: "Mientras espera = while she waits." },
-        "suena": { t: "rings / sounds (sonar)", n: "Stem-changing verb (o → ue)." },
-        "móvil": { t: "mobile phone", n: "Strictly European Spanish." },
-        "mesa": { t: "table", n: "Encima de la mesa = on the table." },
-        "hermano": { t: "brother", n: "Feminine: hermana." },
-        "vosotros": { t: "you guys (plural informal)", n: "Signature pronoun of European Spanish!" },
-        "coger": { t: "to take / catch", n: "Very common in Spain for transport & objects." },
-        "coche": { t: "car", n: "European Spanish (vs. 'carro' / 'auto')." },
-        "sierra": { t: "mountain range", n: "La sierra de Guadarrama is near Madrid." },
-        "vale": { t: "okay / alright", n: "Essential Spanish filler word." },
-        "informe": { t: "report", n: "Document for work." },
-        "luego": { t: "later", n: "¡Luego hablamos! = Talk later!" },
-        "piso": { t: "flat / apartment", n: "European Spanish (vs. 'apartamento')." },
-        "billete": { t: "ticket", n: "Used for train/bus/plane tickets in Spain." },
-        "estación": { t: "station", n: "La estación de Atocha in Madrid." },
-        "tren": { t: "train", n: "AVE is Spain's high-speed train." },
-        "maleta": { t: "suitcase", n: "Hacer la maleta = to pack." },
-        "cerveza": { t: "beer", n: "Una caña = a small draft beer in Spain." },
-        "caña": { t: "small draft beer", n: "Iconic Madrid bar order." },
-        "tapas": { t: "tapas / small plates", n: "Often free with a drink in parts of Spain." },
-        "cuenta": { t: "bill / check", n: "La cuenta, por favor." }
-      };
+      let currentStory = STARTER_STORY;
+      let selectedWord = null;
+      let isListenFirst = false;
 
-      // ==================== STORIES (EUROPEAN SPANISH) ====================
-      const storyTemplates = [
-        {
-          id: "madrid-cafe",
-          title: "Un café en Chamberí",
-          level: "A2",
-          topic: "Everyday Life in Madrid",
-          paragraphs: [
-            "Cada mañana, Lucía baja a su cafetería favorita en el barrio de Chamberí, en Madrid. Ella trabaja desde casa, pero prefiere escribir sus correos con su ordenador junto a la ventana.",
-            "«Buenos días, ¿qué te pongo?», pregunta el camarero con una sonrisa. «Hola, un café con leche y un zumo de naranja natural, por favor», responde Lucía.",
-            "Mientras espera, suena su móvil encima de la mesa. Es su hermano Carlos: «Oye, ¿vosotros vais a coger el coche para ir a la sierra este fin de semana?» Lucía se ríe y contesta: «¡Vale! Pero primero tengo que terminar este informe. Luego hablamos»."
-          ],
-          translation: [
-            "Every morning, Lucía goes down to her favorite café in the Chamberí neighborhood of Madrid. She works from home, but she prefers to write her emails on her laptop by the window.",
-            "“Good morning, what can I get you?” asks the waiter with a smile. “Hi, a coffee with milk and a fresh orange juice, please,” Lucía replies.",
-            "While she waits, her mobile phone rings on the table. It’s her brother Carlos: “Hey, are you guys taking the car to go to the mountains this weekend?” Lucía laughs and answers: “Alright! But first I have to finish this report. We’ll talk later.”"
-          ],
-          note: "Look for classic Peninsular words: ordenador (computer), zumo (juice), móvil (mobile phone), coche (car), coger (to take), ¡vale! (alright), and vosotros (plural informal 'you').",
-          prompts: [
-            "¿Qué pide Lucía para desayunar en la cafetería?",
-            "¿Tú prefieres trabajar con el ordenador en casa o en una cafetería?",
-            "¿Qué planes tenéis vosotros para este fin de semana?"
-          ]
-        },
-        {
-          id: "atocha-trip",
-          title: "Un viaje en tren desde Atocha",
-          level: "A2",
-          topic: "Travel in Spain",
-          paragraphs: [
-            "El viernes por la tarde, Pablo sale de su piso con una maleta pequeña. Va hacia la estación de Atocha para coger el tren hacia Sevilla.",
-            "Antes de subir, comprueba su billete en el móvil y se sienta en una terraza cercana. «¡Oye! ¿Me pones un zumo de melocotón?», pide al camarero.",
-            "Ya en el tren, Pablo saca su ordenador para leer unos apuntes del trabajo. Su amiga Marta le manda un mensaje: «¿Vosotros llegáis a tiempo para tomar unas cañas?». Pablo sonríe y escribe: «¡Vale! Nos vemos en la plaza»."
-          ],
-          translation: [
-            "On Friday afternoon, Pablo leaves his flat with a small suitcase. He heads to Atocha station to catch the train to Seville.",
-            "Before boarding, he checks his ticket on his mobile phone and sits at a nearby terrace. “Hey! Can I get a peach juice?” he asks the waiter.",
-            "Once on the train, Pablo takes out his laptop to read some work notes. His friend Marta sends him a message: “Are you guys arriving in time for a few beers?” Pablo smiles and writes: “Alright! See you in the square.”"
-          ],
-          note: "Notice piso (flat/apartment), billete (ticket), coger el tren (to catch the train), cañas (draft beers), and your recycled words: móvil, zumo, and ordenador.",
-          prompts: [
-            "¿Adónde viaja Pablo desde la estación de Atocha?",
-            "¿Te gusta llevar el ordenador cuando viajas en tren?",
-            "¿Qué haces tú antes de coger un tren o un avión?"
-          ]
-        },
-        {
-          id: "valencia-tapas",
-          title: "Tarde de tapas en Valencia",
-          level: "A2",
-          topic: "Tapas & Culture",
-          paragraphs: [
-            "Después de trabajar toda la semana con el ordenador, Elena decide desconectar en el centro de Valencia. Queda con sus amigos en un bar tradicional cerca del mercado.",
-            "«¿Qué vais a tomar vosotros?», pregunta Elena. Todos piden unas cañas y un zumo fresco para acompañar la tortilla de patatas.",
-            "El móvil de Elena vibra con un mensaje de su madre: «¿Cenáis en casa?». Elena responde enseguida: «¡Vale, mamá! Pero antes pedimos la cuenta aquí y damos un paseo tranquilo»."
-          ],
-          translation: [
-            "After working all week on the computer, Elena decides to unwind in central Valencia. She meets her friends at a traditional bar near the market.",
-            "“What are you guys having?” Elena asks. Everyone orders small draft beers and a fresh juice to go with the Spanish omelette.",
-            "Elena’s mobile phone buzzes with a message from her mum: “Are you having dinner at home?” Elena replies right away: “Okay, mum! But first we’ll ask for the bill here and go for a quiet walk.”"
-          ],
-          note: "Quedar con alguien means 'to meet up with someone' in Spain. Pedir la cuenta = asking for the bill. Notice vosotros and ¡vale! again.",
-          prompts: [
-            "¿Dónde queda Elena con sus amigos?",
-            "¿Cuál es tu tapa favorita cuando vas a un bar?",
-            "¿Sueles desconectar del móvil el fin de semana?"
-          ]
+      // Audio state
+      const synth = window.speechSynthesis || null;
+      let voices = [];
+      let isPlaying = false;
+      let currentSentenceIdx = 0;
+      let currentUtterance = null;
+      let fallbackTimer = null;
+      let visualMode = false;
+
+      // Elements
+      const storyTitle = document.getElementById("storyTitle");
+      const storyMeta = document.getElementById("storyMeta");
+      const storyBody = document.getElementById("storyBody");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnStop = document.getElementById("btnStop");
+      const btnRestart = document.getElementById("btnRestart");
+      const speedSelect = document.getElementById("speedSelect");
+      const btnListenFirst = document.getElementById("btnListenFirst");
+      const btnDiscuss = document.getElementById("btnDiscuss");
+      const discussBox = document.getElementById("discussBox");
+      const discussQuestions = document.getElementById("discussQuestions");
+      const progressBar = document.getElementById("progressBar");
+      const statusLine = document.getElementById("statusLine");
+      const voiceSelect = document.getElementById("voiceSelect");
+      const btnTestAudio = document.getElementById("btnTestAudio");
+      const tooltipBox = document.getElementById("tooltipBox");
+      const tooltipWord = document.getElementById("tooltipWord");
+      const tooltipTrans = document.getElementById("tooltipTrans");
+      const tooltipNote = document.getElementById("tooltipNote");
+      const btnSaveWord = document.getElementById("btnSaveWord");
+      const vocabList = document.getElementById("vocabList");
+      const vocabCount = document.getElementById("vocabCount");
+      const btnGenerate = document.getElementById("btnGenerate");
+      const btnDownload = document.getElementById("btnDownload");
+
+      function normalizeWord(raw) {
+        return raw.toLowerCase().replace(/[^a-záéíóúüñ]/gi, "");
+      }
+
+      function isSaved(cleanWord) {
+        return savedVocab.some(v => v.word === cleanWord);
+      }
+
+      async function lookupTranslation(cleanWord) {
+        if (DICT[cleanWord]) {
+          return { text: DICT[cleanWord], source: "Built-in ES-ES dictionary" };
         }
-      ];
-
-      let currentStory = storyTemplates[0];
-
-      // ==================== DOM REFERENCES ====================
-      const el = {
-        tabStudio: document.getElementById("tab-studio"),
-        tabVocab: document.getElementById("tab-vocab"),
-        viewStudio: document.getElementById("view-studio"),
-        viewVocab: document.getElementById("view-vocab"),
-        btnTheme: document.getElementById("btn-theme"),
-        btnGenerate: document.getElementById("btn-generate"),
-        recyclePill: document.getElementById("recycle-pill"),
-        vocabBadge: document.getElementById("vocab-badge"),
-        storyLevel: document.getElementById("story-level"),
-        storyTopic: document.getElementById("story-topic"),
-        storyRecycled: document.getElementById("story-recycled"),
-        storyTitle: document.getElementById("story-title"),
-        storyBody: document.getElementById("story-body"),
-        storyTranslation: document.getElementById("story-translation"),
-        storyNote: document.getElementById("story-note"),
-        translationBox: document.getElementById("translation-box"),
-        subtabRead: document.getElementById("subtab-read"),
-        subtabDiscuss: document.getElementById("subtab-discuss"),
-        panelRead: document.getElementById("panel-read"),
-        panelDiscuss: document.getElementById("panel-discuss"),
-        btnPlay: document.getElementById("btn-play"),
-        btnStop: document.getElementById("btn-stop"),
-        btnRestart: document.getElementById("btn-restart"),
-        btnBlind: document.getElementById("btn-blind"),
-        btnReveal: document.getElementById("btn-reveal"),
-        btnTranslate: document.getElementById("btn-translate"),
-        blindOverlay: document.getElementById("blind-overlay"),
-        voiceSelect: document.getElementById("voice-select"),
-        btnTestAudio: document.getElementById("btn-test-audio"),
-        btnDownload: document.getElementById("btn-download"),
-        audioProgress: document.getElementById("audio-progress"),
-        voiceStatus: document.getElementById("voice-status"),
-        audioNotice: document.getElementById("audio-notice"),
-        audioNoticeText: document.getElementById("audio-notice-text"),
-        discussTitle: document.getElementById("discuss-title"),
-        promptList: document.getElementById("prompt-list"),
-        chatBox: document.getElementById("chat-box"),
-        discussInput: document.getElementById("discuss-input"),
-        btnSend: document.getElementById("btn-send"),
-        vocabGrid: document.getElementById("vocab-grid"),
-        manualWord: document.getElementById("manual-word"),
-        btnAddWord: document.getElementById("btn-add-word"),
-        popover: document.getElementById("word-popover"),
-        popWord: document.getElementById("pop-word"),
-        popTrans: document.getElementById("pop-trans"),
-        popNote: document.getElementById("pop-note"),
-        popClose: document.getElementById("pop-close"),
-        popSpeak: document.getElementById("pop-speak"),
-        popSave: document.getElementById("pop-save"),
-        toastContainer: document.getElementById("toast-container")
-      };
-
-      // ==================== HELPERS ====================
-      function showToast(msg) {
-        const div = document.createElement("div");
-        div.className = "toast";
-        div.textContent = msg;
-        el.toastContainer.appendChild(div);
-        setTimeout(() => div.remove(), 2600);
-      }
-
-      function setNotice(msg) {
-        if (!msg) {
-          el.audioNotice.classList.add("hidden");
-          el.audioNoticeText.textContent = "";
-        } else {
-          el.audioNoticeText.textContent = msg;
-          el.audioNotice.classList.remove("hidden");
+        if (onlineCache[cleanWord]) {
+          return { text: onlineCache[cleanWord], source: "Cached translation" };
         }
-      }
-
-      function setStatus(msg) {
-        el.voiceStatus.textContent = msg;
-      }
-
-      function clearTimers() {
-        if (state.timerId) { clearTimeout(state.timerId); state.timerId = null; }
-        if (state.watchdogId) { clearTimeout(state.watchdogId); state.watchdogId = null; }
-        if (state.startDelayId) { clearTimeout(state.startDelayId); state.startDelayId = null; }
-      }
-
-      function updatePlayUI() {
-        const active = state.isPlaying && !state.isPaused;
-        el.btnPlay.textContent = active
-          ? "❚❚ Pause"
-          : (state.isPaused ? "▶ Resume" : "▶ Play (es-ES)");
-        el.btnStop.disabled = !state.isPlaying && !state.isPaused;
-      }
-
-      function highlightSentence(idx) {
-        const all = el.storyBody.querySelectorAll(".sentence-span");
-        all.forEach((node) => node.classList.remove("active-sentence"));
-        if (idx === null || idx < 0) return;
-        const target = el.storyBody.querySelector(`.sentence-span[data-idx="${idx}"]`);
-        if (target) {
-          target.classList.add("active-sentence");
-          try { target.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        try {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanWord)}&langpair=es-ES|en`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            const trans = data && data.responseData && data.responseData.translatedText;
+            if (trans && trans.toLowerCase() !== cleanWord) {
+              onlineCache[cleanWord] = trans;
+              return { text: trans, source: "MyMemory ES-ES → EN" };
+            }
+          }
+        } catch (err) {
+          // Offline or blocked inside iframe
         }
+        return { text: "Translation unavailable offline — tap Save to add", source: "Not in local dictionary" };
       }
 
-      function updateProgress(idx) {
-        const total = Math.max(1, state.sentences.length);
-        const pct = Math.min(100, Math.round(((idx + 1) / total) * 100));
-        el.audioProgress.style.width = pct + "%";
+      function renderStory() {
+        storyTitle.textContent = currentStory.title;
+        storyMeta.textContent = currentStory.meta;
+        storyBody.innerHTML = "";
+        storyBody.classList.toggle("listen-first", isListenFirst);
+
+        currentStory.sentences.forEach((sent, sIdx) => {
+          const sSpan = document.createElement("span");
+          sSpan.className = "sentence" + (isPlaying && sIdx === currentSentenceIdx ? " active" : "");
+          sSpan.dataset.idx = String(sIdx);
+
+          const tokens = sent.split(/(\s+)/);
+          tokens.forEach(tok => {
+            if (/^\s+$/.test(tok)) {
+              sSpan.appendChild(document.createTextNode(tok));
+            } else {
+              const clean = normalizeWord(tok);
+              const wSpan = document.createElement("span");
+              wSpan.className = "word" + (clean && isSaved(clean) ? " saved" : "");
+              wSpan.textContent = tok;
+              wSpan.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                if (!clean) return;
+                document.querySelectorAll(".word.selected").forEach(el => el.classList.remove("selected"));
+                wSpan.classList.add("selected");
+
+                tooltipBox.classList.add("visible");
+                tooltipWord.textContent = clean;
+                tooltipTrans.textContent = "Translating…";
+                tooltipNote.textContent = "";
+                btnSaveWord.textContent = isSaved(clean) ? "Saved" : "Save Word";
+                btnSaveWord.disabled = isSaved(clean);
+
+                const result = await lookupTranslation(clean);
+                selectedWord = { word: clean, translation: result.text };
+                tooltipTrans.textContent = result.text;
+                tooltipNote.textContent = result.source;
+              });
+              sSpan.appendChild(wSpan);
+            }
+          });
+
+          storyBody.appendChild(sSpan);
+          storyBody.appendChild(document.createTextNode(" "));
+        });
+
+        discussQuestions.innerHTML = currentStory.questions
+          .map(q => `<p>• ${q}</p>`)
+          .join("");
       }
 
-      // ==================== VOICE LOADING ====================
+      function renderVocab() {
+        vocabCount.textContent = String(savedVocab.length);
+        vocabList.innerHTML = "";
+        savedVocab.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "vocab-item";
+          row.innerHTML = `<div><strong>${item.word}</strong> — ${item.translation}</div>`;
+          const del = document.createElement("button");
+          del.className = "vocab-remove";
+          del.textContent = "×";
+          del.title = "Remove word";
+          del.addEventListener("click", () => {
+            savedVocab.splice(idx, 1);
+            renderVocab();
+            renderStory();
+          });
+          row.appendChild(del);
+          vocabList.appendChild(row);
+        });
+      }
+
+      btnSaveWord.addEventListener("click", () => {
+        if (!selectedWord || isSaved(selectedWord.word)) return;
+        savedVocab.push({ word: selectedWord.word, translation: selectedWord.translation });
+        btnSaveWord.textContent = "Saved";
+        btnSaveWord.disabled = true;
+        renderVocab();
+        renderStory();
+      });
+
+      btnListenFirst.addEventListener("click", () => {
+        isListenFirst = !isListenFirst;
+        btnListenFirst.textContent = `Listen-First: ${isListenFirst ? "On" : "Off"}`;
+        btnListenFirst.classList.toggle("active-toggle", isListenFirst);
+        storyBody.classList.toggle("listen-first", isListenFirst);
+      });
+
+      storyBody.addEventListener("click", () => {
+        if (isListenFirst) {
+          isListenFirst = false;
+          btnListenFirst.textContent = "Listen-First: Off";
+          btnListenFirst.classList.remove("active-toggle");
+          storyBody.classList.remove("listen-first");
+        }
+      });
+
+      btnDiscuss.addEventListener("click", () => {
+        discussBox.classList.toggle("visible");
+      });
+
+      // Voice loading
       function loadVoices() {
         if (!synth) {
-          el.voiceSelect.innerHTML = `<option value="">speechSynthesis unavailable</option>`;
-          el.voiceSelect.disabled = true;
-          setStatus("Audio engine unavailable — Visual Read-Along ready.");
-          setNotice("This preview window does not expose browser speechSynthesis. Pressing Play will use Visual Read-Along mode. Click Download HTML to open directly in Chrome, Safari, or Edge for full European Spanish audio.");
+          voiceSelect.innerHTML = `<option value="">SpeechSynthesis not supported</option>`;
+          statusLine.textContent = "Your browser does not support text-to-speech. Visual read-along mode will be used.";
           return;
         }
-
-        const list = synth.getVoices() || [];
-        if (!list.length) {
-          setStatus("Waiting for browser voices...");
+        voices = synth.getVoices() || [];
+        voiceSelect.innerHTML = "";
+        if (!voices.length) {
+          voiceSelect.innerHTML = `<option value="">Default browser voice</option>`;
           return;
         }
-
-        state.voices = list;
-        const esES = list.filter((v) => v.lang && v.lang.toLowerCase().startsWith("es-es"));
-        const esOther = list.filter((v) => v.lang && v.lang.toLowerCase().startsWith("es") && !v.lang.toLowerCase().startsWith("es-es"));
-        const others = list.filter((v) => !v.lang || !v.lang.toLowerCase().startsWith("es"));
-
-        const preferred = esES[0] || esOther[0] || list.find((v) => v.default) || list[0];
-        if (!state.selectedVoice || !list.some((v) => v.voiceURI === state.selectedVoice.voiceURI)) {
-          state.selectedVoice = preferred;
-        }
-
-        el.voiceSelect.innerHTML = "";
-        const addGroup = (label, arr) => {
-          if (!arr.length) return;
-          const og = document.createElement("optgroup");
-          og.label = label;
-          arr.forEach((v) => {
-            const opt = document.createElement("option");
-            opt.value = v.voiceURI;
-            opt.textContent = `${v.name.replace(/Microsoft |Google /i, "")} (${v.lang})`;
-            if (state.selectedVoice && v.voiceURI === state.selectedVoice.voiceURI) opt.selected = true;
-            og.appendChild(opt);
-          });
-          el.voiceSelect.appendChild(og);
-        };
-
-        addGroup("European Spanish (es-ES)", esES);
-        addGroup("Other Spanish (es-*)", esOther);
-        addGroup("Other Voices (Fallback)", others);
-
-        if (esES.length > 0) {
-          setStatus(`Ready · ${state.selectedVoice.lang}`);
-          setNotice("");
-        } else if (esOther.length > 0) {
-          setStatus(`Fallback · ${state.selectedVoice.lang}`);
-          setNotice("No European Spanish (es-ES) voice found on this device. A generic Spanish voice is selected.");
-        } else {
-          setStatus(`Fallback · ${state.selectedVoice.lang}`);
-          setNotice("No Spanish voice installed. Preview iframes may also block audio—click Download HTML to open in Chrome, Safari, or Edge.");
-        }
+        const sorted = [...voices].sort((a, b) => {
+          const score = v => v.lang === "es-ES" ? 0 : v.lang.startsWith("es") ? 1 : 2;
+          return score(a) - score(b);
+        });
+        sorted.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v.name;
+          opt.textContent = `${v.name} (${v.lang})`;
+          voiceSelect.appendChild(opt);
+        });
       }
 
       if (synth) {
@@ -1320,617 +703,204 @@
         if (typeof synth.onvoiceschanged !== "undefined") {
           synth.onvoiceschanged = loadVoices;
         }
-        setTimeout(() => {
-          if (!state.voices.length) {
-            loadVoices();
-            if (!state.voices.length) {
-              el.voiceSelect.innerHTML = `<option value="">Default browser voice (es-ES)</option>`;
-              setStatus("Ready (preview audio may use Visual Read-Along).");
-            }
-          }
-        }, 1200);
       } else {
         loadVoices();
       }
 
-      // ==================== AUDIO & VISUAL READ-ALONG ENGINE ====================
+      function getSelectedVoice() {
+        const name = voiceSelect.value;
+        return voices.find(v => v.name === name) || voices.find(v => v.lang === "es-ES") || voices.find(v => v.lang.startsWith("es")) || null;
+      }
+
+      function highlightSentence(idx) {
+        document.querySelectorAll(".sentence").forEach(el => {
+          el.classList.toggle("active", Number(el.dataset.idx) === idx);
+        });
+        const pct = Math.round(((idx + 1) / currentStory.sentences.length) * 100);
+        progressBar.style.width = `${pct}%`;
+      }
+
       function stopPlayback() {
-        clearTimers();
+        isPlaying = false;
+        visualMode = false;
+        clearTimeout(fallbackTimer);
         if (synth) {
-          try { synth.cancel(); } catch (_) {}
+          try { synth.cancel(); } catch (e) {}
         }
-        state.isPlaying = false;
-        state.isPaused = false;
-        state.visualMode = false;
-        state.currentIndex = 0;
-        state.currentUtterance = null;
-        el.audioProgress.style.width = "0%";
-        highlightSentence(null);
-        updatePlayUI();
-        setStatus("Stopped.");
+        btnPlay.textContent = "Play";
+        document.querySelectorAll(".sentence.active").forEach(el => el.classList.remove("active"));
       }
 
-      function finishPlayback() {
-        clearTimers();
-        state.isPlaying = false;
-        state.isPaused = false;
-        state.visualMode = false;
-        state.currentUtterance = null;
-        el.audioProgress.style.width = "100%";
-        highlightSentence(null);
-        updatePlayUI();
-        setStatus(`Finished (${state.sentences.length} sentences).`);
-      }
-
-      function runVisualStep() {
-        if (!state.isPlaying || state.isPaused) return;
-        if (state.currentIndex >= state.sentences.length) {
-          finishPlayback();
-          return;
-        }
-        const total = state.sentences.length;
-        const text = state.sentences[state.currentIndex];
-        highlightSentence(state.currentIndex);
-        updateProgress(state.currentIndex);
-        setStatus(`Visual Read-Along: sentence ${state.currentIndex + 1} of ${total}`);
-
-        const words = text.split(/\s+/).filter(Boolean).length;
-        const ms = Math.max(1600, Math.round((words * 370) / state.speed));
-        state.timerId = setTimeout(() => {
-          if (!state.isPlaying || state.isPaused) return;
-          state.currentIndex += 1;
-          runVisualStep();
-        }, ms);
-      }
-
-      function switchToVisualMode(reason) {
-        clearTimers();
-        if (synth) {
-          try { synth.cancel(); } catch (_) {}
-        }
-        state.visualMode = true;
-        setNotice(`${reason} Preview iframes often block browser speechSynthesis. Click Download HTML to open CastellanoFlow directly in Chrome, Safari, or Edge for full European Spanish audio.`);
-        runVisualStep();
+      function advanceVisual() {
+        if (!isPlaying) return;
+        highlightSentence(currentSentenceIdx);
+        const speed = parseFloat(speedSelect.value) || 1;
+        const duration = Math.max(1800, (currentStory.sentences[currentSentenceIdx].length * 65) / speed);
+        fallbackTimer = setTimeout(() => {
+          if (!isPlaying) return;
+          currentSentenceIdx++;
+          if (currentSentenceIdx >= currentStory.sentences.length) {
+            stopPlayback();
+            currentSentenceIdx = 0;
+            progressBar.style.width = "100%";
+            statusLine.textContent = "Finished story (Visual Read-Along Mode).";
+          } else {
+            advanceVisual();
+          }
+        }, duration);
       }
 
       function speakSentence(idx) {
-        if (!state.isPlaying || state.isPaused) return;
-        if (idx >= state.sentences.length) {
-          finishPlayback();
+        if (!isPlaying) return;
+        if (idx >= currentStory.sentences.length) {
+          stopPlayback();
+          currentSentenceIdx = 0;
+          progressBar.style.width = "100%";
+          statusLine.textContent = "Finished playing story.";
           return;
         }
-
-        state.currentIndex = idx;
-        const total = state.sentences.length;
         highlightSentence(idx);
-        updateProgress(idx);
-        setStatus(`Playing sentence ${idx + 1} of ${total}...`);
 
-        const u = new SpeechSynthesisUtterance(state.sentences[idx]);
-        u.lang = (state.selectedVoice && state.selectedVoice.lang) ? state.selectedVoice.lang : "es-ES";
-        if (state.selectedVoice) u.voice = state.selectedVoice;
-        u.rate = state.speed;
-        state.currentUtterance = u;
+        if (!synth || visualMode) {
+          advanceVisual();
+          return;
+        }
+
+        const text = currentStory.sentences[idx];
+        const utter = new SpeechSynthesisUtterance(text);
+        currentUtterance = utter;
+        utter.lang = "es-ES";
+        utter.rate = parseFloat(speedSelect.value) || 1;
+        const chosen = getSelectedVoice();
+        if (chosen) utter.voice = chosen;
 
         let started = false;
-        state.watchdogId = setTimeout(() => {
-          if (!started && state.isPlaying && !state.isPaused && !state.visualMode) {
-            switchToVisualMode("Browser audio did not start within 1.2s — switched to Visual Read-Along.");
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => {
+          if (!started && isPlaying) {
+            visualMode = true;
+            statusLine.textContent = "Audio blocked by preview iframe — switched to Visual Read-Along. Download HTML to hear es-ES audio.";
+            advanceVisual();
           }
         }, 1200);
 
-        u.onstart = () => {
+        utter.onstart = () => {
           started = true;
-          if (state.watchdogId) { clearTimeout(state.watchdogId); state.watchdogId = null; }
-          if (!state.isPlaying || state.isPaused) return;
-          setStatus(`Playing sentence ${idx + 1} of ${total} (${u.lang})`);
+          clearTimeout(fallbackTimer);
+          statusLine.textContent = `Playing sentence ${idx + 1} of ${currentStory.sentences.length}…`;
         };
-
-        u.onend = () => {
-          if (state.watchdogId) { clearTimeout(state.watchdogId); state.watchdogId = null; }
-          if (!state.isPlaying || state.isPaused || state.visualMode) return;
-          speakSentence(idx + 1);
+        utter.onend = () => {
+          if (!isPlaying) return;
+          currentSentenceIdx++;
+          speakSentence(currentSentenceIdx);
         };
-
-        u.onerror = (ev) => {
-          if (state.watchdogId) { clearTimeout(state.watchdogId); state.watchdogId = null; }
-          if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
-          if (!state.isPlaying || state.isPaused || state.visualMode) return;
-          switchToVisualMode("Browser audio is blocked in this preview — switched to Visual Read-Along.");
+        utter.onerror = () => {
+          if (!isPlaying) return;
+          visualMode = true;
+          statusLine.textContent = "Audio unavailable here — continuing in Visual Read-Along Mode.";
+          advanceVisual();
         };
 
         try {
-          if (typeof synth.resume === "function") synth.resume();
-          synth.speak(u);
-        } catch (_) {
-          switchToVisualMode("Could not start browser speechSynthesis — switched to Visual Read-Along.");
+          synth.resume();
+          synth.speak(utter);
+        } catch (e) {
+          visualMode = true;
+          advanceVisual();
         }
       }
 
-      function togglePlayPause() {
-        // Pause
-        if (state.isPlaying && !state.isPaused) {
-          state.isPaused = true;
-          clearTimers();
-          if (!state.visualMode && synth) {
-            try { synth.pause(); } catch (_) {}
-          }
-          setStatus(`Paused at sentence ${state.currentIndex + 1} of ${state.sentences.length}.`);
-          updatePlayUI();
+      btnPlay.addEventListener("click", () => {
+        if (isPlaying) {
+          stopPlayback();
+          statusLine.textContent = "Paused.";
           return;
         }
-
-        // Resume
-        if (state.isPlaying && state.isPaused) {
-          state.isPaused = false;
-          updatePlayUI();
-          if (state.visualMode) {
-            runVisualStep();
-          } else if (synth) {
-            try {
-              synth.resume();
-              setStatus(`Playing sentence ${state.currentIndex + 1} of ${state.sentences.length}...`);
-            } catch (_) {
-              speakSentence(state.currentIndex);
-            }
-          }
-          return;
+        isPlaying = true;
+        visualMode = false;
+        btnPlay.textContent = "Pause";
+        statusLine.textContent = "Starting playback…";
+        if (synth) {
+          try { synth.cancel(); } catch (e) {}
         }
+        setTimeout(() => speakSentence(currentSentenceIdx), 50);
+      });
 
-        // Fresh Start — immediate UI update
-        if (!state.sentences.length) {
-          showToast("No story text to play.");
-          return;
-        }
+      btnStop.addEventListener("click", () => {
+        stopPlayback();
+        currentSentenceIdx = 0;
+        progressBar.style.width = "0%";
+        statusLine.textContent = "Stopped.";
+      });
 
-        clearTimers();
-        state.isPlaying = true;
-        state.isPaused = false;
-        state.visualMode = false;
-        state.currentIndex = 0;
+      btnRestart.addEventListener("click", () => {
+        stopPlayback();
+        currentSentenceIdx = 0;
+        progressBar.style.width = "0%";
+        isPlaying = true;
+        btnPlay.textContent = "Pause";
+        setTimeout(() => speakSentence(0), 50);
+      });
 
-        updatePlayUI();
-        highlightSentence(0);
-        updateProgress(0);
-        setStatus(`Playing sentence 1 of ${state.sentences.length}...`);
-
+      btnTestAudio.addEventListener("click", () => {
         if (!synth) {
-          switchToVisualMode("Browser speechSynthesis is unavailable.");
+          statusLine.textContent = "SpeechSynthesis is not available in this browser.";
           return;
         }
-
-        try { synth.cancel(); } catch (_) {}
-        state.startDelayId = setTimeout(() => {
-          if (!state.isPlaying || state.isPaused) return;
-          speakSentence(0);
-        }, 60);
-      }
-
-      function testAudio() {
-        stopPlayback();
-        if (!synth) {
-          setNotice("speechSynthesis is not available in this preview window. Click Download HTML to open in Chrome, Safari, or Edge.");
-          showToast("Audio unavailable in this preview.");
-          return;
-        }
-        const greeting = "¡Hola! Vamos a leer una historia en español de España.";
-        const u = new SpeechSynthesisUtterance(greeting);
-        u.lang = (state.selectedVoice && state.selectedVoice.lang) ? state.selectedVoice.lang : "es-ES";
-        if (state.selectedVoice) u.voice = state.selectedVoice;
-        u.rate = state.speed;
-        state.currentUtterance = u;
-
-        let started = false;
-        const wd = setTimeout(() => {
-          if (!started) {
-            setStatus("Preview blocked test audio.");
-            setNotice("Preview iframes often block browser speechSynthesis. Click Download HTML to open CastellanoFlow directly in Chrome, Safari, or Edge for full European Spanish audio.");
-          }
-        }, 1200);
-
-        setStatus("Playing test greeting...");
-        u.onstart = () => {
-          started = true;
-          clearTimeout(wd);
-          setStatus("Test audio playing...");
-        };
-        u.onend = () => {
-          clearTimeout(wd);
-          setStatus("Test audio finished.");
-          showToast("Test greeting played!");
-        };
-        u.onerror = () => {
-          clearTimeout(wd);
-          setStatus("Test audio blocked.");
-          setNotice("Preview iframes often block browser speechSynthesis. Click Download HTML to open in Chrome, Safari, or Edge.");
-        };
-
-        try {
-          if (typeof synth.resume === "function") synth.resume();
-          synth.speak(u);
-        } catch (_) {
-          clearTimeout(wd);
-          setStatus("Test audio failed.");
-        }
-      }
-
-      function downloadHTML() {
-        try {
-          const content = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-          const blob = new Blob([content], { type: "text/html;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "CastellanoFlow.html";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast("Downloaded CastellanoFlow.html!");
-        } catch (_) {
-          showToast("Could not download HTML file.");
-        }
-      }
-
-      // ==================== RENDERING ====================
-      function updateVocabCounters() {
-        el.vocabBadge.textContent = String(vocabBank.length);
-        el.recyclePill.textContent = `${vocabBank.length} saved word${vocabBank.length === 1 ? "" : "s"} ready`;
-      }
-
-      function renderStory(story) {
-        currentStory = story;
-        el.storyLevel.textContent = story.level;
-        el.storyTopic.textContent = story.topic;
-        el.storyTitle.textContent = story.title;
-        el.discussTitle.textContent = story.title;
-        el.storyNote.textContent = " " + story.note;
-
-        const savedSet = new Set(vocabBank.map((v) => v.word.toLowerCase()));
-        const matched = [];
-        state.sentences = [];
-        el.storyBody.innerHTML = "";
-
-        let sIdx = 0;
-        story.paragraphs.forEach((pText) => {
-          const p = document.createElement("p");
-          const parts = pText.match(/[^.!?]+[.!?]+(?:\s*|$)|[^.!?]+$/g) || [pText];
-
-          parts.forEach((raw) => {
-            const trimmed = raw.trim();
-            if (!trimmed) return;
-            const thisIdx = sIdx++;
-            state.sentences.push(trimmed);
-
-            const sSpan = document.createElement("span");
-            sSpan.className = "sentence-span";
-            sSpan.dataset.idx = String(thisIdx);
-
-            raw.split(/(\s+)/).forEach((tok) => {
-              if (/^\s+$/.test(tok)) {
-                sSpan.appendChild(document.createTextNode(tok));
-                return;
-              }
-              const clean = tok.replace(/[.,;:!?¿¡«»"'()—–]/g, "").trim();
-              if (!clean) {
-                sSpan.appendChild(document.createTextNode(tok));
-                return;
-              }
-              const wSpan = document.createElement("span");
-              wSpan.className = "word-token";
-              wSpan.textContent = tok;
-              if (savedSet.has(clean.toLowerCase())) {
-                wSpan.classList.add("saved-word");
-                if (!matched.includes(clean.toLowerCase())) matched.push(clean.toLowerCase());
-              }
-              wSpan.addEventListener("click", (ev) => openPopover(ev, clean, wSpan));
-              sSpan.appendChild(wSpan);
-            });
-            p.appendChild(sSpan);
-          });
-          el.storyBody.appendChild(p);
-        });
-
-        el.storyRecycled.textContent = matched.length ? `Recycled: ${matched.join(", ")}` : "Tap words to save";
-        el.storyTranslation.innerHTML = story.translation.map((t) => `<p>${t}</p>`).join("");
-
-        // Render discussion prompts
-        el.promptList.innerHTML = "";
-        el.chatBox.innerHTML = "";
-        story.prompts.forEach((prompt) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "prompt-btn";
-          b.textContent = prompt;
-          b.addEventListener("click", () => {
-            addBubble("tutor", prompt);
-            el.discussInput.focus();
-          });
-          el.promptList.appendChild(b);
-        });
-      }
-
-      function addBubble(role, text) {
-        const div = document.createElement("div");
-        div.className = `bubble ${role === "user" ? "bubble-user" : "bubble-tutor"}`;
-        div.textContent = text;
-        el.chatBox.appendChild(div);
-        el.chatBox.scrollTop = el.chatBox.scrollHeight;
-      }
-
-      function renderVocab() {
-        el.vocabGrid.innerHTML = "";
-        if (!vocabBank.length) {
-          el.vocabGrid.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">No saved words yet. Tap any word in a story to save it.</p>`;
-          return;
-        }
-        vocabBank.forEach((item, index) => {
-          const card = document.createElement("div");
-          card.className = "vocab-card";
-          const top = document.createElement("div");
-          const head = document.createElement("div");
-          head.style.display = "flex";
-          head.style.justifyContent = "space-between";
-          head.style.alignItems = "center";
-
-          const w = document.createElement("span");
-          w.className = "vocab-word";
-          w.textContent = item.word;
-
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "icon-btn";
-          del.style.width = "26px";
-          del.style.height = "26px";
-          del.style.fontSize = "0.72rem";
-          del.textContent = "✕";
-          del.addEventListener("click", () => {
-            vocabBank.splice(index, 1);
-            updateVocabCounters();
-            renderVocab();
-            renderStory(currentStory);
-          });
-
-          head.appendChild(w);
-          head.appendChild(del);
-
-          const tr = document.createElement("div");
-          tr.className = "vocab-trans";
-          tr.textContent = item.translation;
-
-          const nt = document.createElement("div");
-          nt.className = "vocab-note";
-          nt.textContent = item.note || "";
-
-          top.appendChild(head);
-          top.appendChild(tr);
-          top.appendChild(nt);
-
-          const foot = document.createElement("div");
-          foot.className = "vocab-foot";
-          foot.textContent = `Recycled ${item.count || 0}× in stories`;
-
-          card.appendChild(top);
-          card.appendChild(foot);
-          el.vocabGrid.appendChild(card);
-        });
-      }
-
-      // ==================== POPOVER ====================
-      function openPopover(event, cleanWord, spanEl) {
-        event.stopPropagation();
-        el.storyBody.querySelectorAll(".selected-word").forEach((n) => n.classList.remove("selected-word"));
-        spanEl.classList.add("selected-word");
-
-        const key = cleanWord.toLowerCase();
-        const entry = dict[key];
-        state.activePopoverWord = {
-          word: key,
-          translation: entry ? entry.t : "Tap Save to add to your bank",
-          note: entry ? entry.n : "Saved words are recycled into new stories."
-        };
-
-        el.popWord.textContent = cleanWord;
-        el.popTrans.textContent = state.activePopoverWord.translation;
-        el.popNote.textContent = state.activePopoverWord.note;
-
-        const saved = vocabBank.some((v) => v.word.toLowerCase() === key);
-        el.popSave.textContent = saved ? "Saved ✓" : "Save Word";
-        el.popSave.disabled = saved;
-
-        const rect = spanEl.getBoundingClientRect();
-        const left = Math.max(12, Math.min(rect.left, window.innerWidth - 276));
-        const top = (rect.bottom + 170 > window.innerHeight) ? Math.max(12, rect.top - 165) : rect.bottom + 8;
-        el.popover.style.left = left + "px";
-        el.popover.style.top = top + "px";
-        el.popover.classList.remove("hidden");
-      }
-
-      function closePopover() {
-        el.popover.classList.add("hidden");
-        el.storyBody.querySelectorAll(".selected-word").forEach((n) => n.classList.remove("selected-word"));
-      }
-
-      // ==================== EVENT WIRING (NO INLINE ONCLICK) ====================
-      el.tabStudio.addEventListener("click", () => {
-        el.tabStudio.classList.add("active");
-        el.tabVocab.classList.remove("active");
-        el.viewStudio.classList.remove("hidden");
-        el.viewVocab.classList.add("hidden");
-        closePopover();
-      });
-
-      el.tabVocab.addEventListener("click", () => {
-        el.tabVocab.classList.add("active");
-        el.tabStudio.classList.remove("active");
-        el.viewVocab.classList.remove("hidden");
-        el.viewStudio.classList.add("hidden");
-        closePopover();
-      });
-
-      el.subtabRead.addEventListener("click", () => {
-        el.subtabRead.classList.add("active");
-        el.subtabDiscuss.classList.remove("active");
-        el.panelRead.classList.remove("hidden");
-        el.panelDiscuss.classList.add("hidden");
-      });
-
-      el.subtabDiscuss.addEventListener("click", () => {
-        el.subtabDiscuss.classList.add("active");
-        el.subtabRead.classList.remove("active");
-        el.panelDiscuss.classList.remove("hidden");
-        el.panelRead.classList.add("hidden");
-        closePopover();
-      });
-
-      el.btnTheme.addEventListener("click", () => {
-        document.body.classList.toggle("dark");
-      });
-
-      el.btnPlay.addEventListener("click", togglePlayPause);
-      el.btnStop.addEventListener("click", stopPlayback);
-      el.btnRestart.addEventListener("click", () => {
-        stopPlayback();
-        setTimeout(togglePlayPause, 70);
-      });
-
-      document.querySelectorAll(".speed-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.speed = parseFloat(btn.dataset.speed) || 1.0;
-          if (state.isPlaying && !state.isPaused) {
-            const resumeAt = state.currentIndex;
-            clearTimers();
-            if (state.visualMode) {
-              runVisualStep();
-            } else if (synth) {
-              try { synth.cancel(); } catch (_) {}
-              state.startDelayId = setTimeout(() => speakSentence(resumeAt), 50);
-            }
-          }
-        });
-      });
-
-      el.voiceSelect.addEventListener("change", () => {
-        const uri = el.voiceSelect.value;
-        const found = state.voices.find((v) => v.voiceURI === uri);
-        if (found) {
-          state.selectedVoice = found;
-          setStatus(`Selected · ${found.lang}`);
-          if (state.isPlaying || state.isPaused) stopPlayback();
-        }
-      });
-
-      el.btnTestAudio.addEventListener("click", testAudio);
-      el.btnDownload.addEventListener("click", downloadHTML);
-
-      const toggleBlind = () => {
-        state.blindMode = !state.blindMode;
-        el.storyBody.classList.toggle("blurred", state.blindMode);
-        el.blindOverlay.classList.toggle("hidden", !state.blindMode);
-        el.btnBlind.textContent = state.blindMode ? "Reveal Text" : "Listen-First Mode";
-      };
-      el.btnBlind.addEventListener("click", toggleBlind);
-      el.btnReveal.addEventListener("click", toggleBlind);
-
-      el.btnTranslate.addEventListener("click", () => {
-        state.showTranslation = !state.showTranslation;
-        el.translationBox.classList.toggle("hidden", !state.showTranslation);
-        el.btnTranslate.textContent = state.showTranslation ? "Hide English" : "Show English";
-      });
-
-      el.btnGenerate.addEventListener("click", () => {
-        stopPlayback();
-        state.storyIndex = (state.storyIndex + 1) % storyTemplates.length;
-        const next = storyTemplates[state.storyIndex];
-        vocabBank.forEach((v) => {
-          const joined = next.paragraphs.join(" ").toLowerCase();
-          if (joined.includes(v.word.toLowerCase())) v.count = (v.count || 0) + 1;
-        });
-        renderStory(next);
-        renderVocab();
-        el.subtabRead.click();
-        showToast(`Loaded "${next.title}" recycling your vocab!`);
-      });
-
-      el.popClose.addEventListener("click", closePopover);
-      el.popSpeak.addEventListener("click", () => {
-        if (!synth || !state.activePopoverWord) return;
         try {
           synth.cancel();
-          const u = new SpeechSynthesisUtterance(state.activePopoverWord.word);
-          u.lang = (state.selectedVoice && state.selectedVoice.lang) ? state.selectedVoice.lang : "es-ES";
-          if (state.selectedVoice) u.voice = state.selectedVoice;
-          u.rate = 0.85;
+          const u = new SpeechSynthesisUtterance("¡Hola! Vamos a leer una historia en español.");
+          u.lang = "es-ES";
+          const chosen = getSelectedVoice();
+          if (chosen) u.voice = chosen;
+          statusLine.textContent = "Testing audio…";
+          u.onstart = () => { statusLine.textContent = "Audio is working!"; };
+          u.onerror = () => { statusLine.textContent = "Audio blocked — open the downloaded HTML in Safari, Chrome, or Edge."; };
           synth.speak(u);
-        } catch (_) {}
-      });
-
-      el.popSave.addEventListener("click", () => {
-        if (!state.activePopoverWord) return;
-        const w = state.activePopoverWord.word;
-        if (!vocabBank.some((v) => v.word.toLowerCase() === w)) {
-          vocabBank.unshift({
-            word: w,
-            translation: state.activePopoverWord.translation,
-            note: state.activePopoverWord.note,
-            count: 1
-          });
-          updateVocabCounters();
-          renderVocab();
-          renderStory(currentStory);
-          showToast(`Saved "${w}" to My Vocab!`);
-        }
-        closePopover();
-      });
-
-      el.btnAddWord.addEventListener("click", () => {
-        const w = el.manualWord.value.trim().toLowerCase();
-        if (!w) return;
-        if (vocabBank.some((v) => v.word.toLowerCase() === w)) {
-          showToast("That word is already saved.");
-          return;
-        }
-        const entry = dict[w];
-        vocabBank.unshift({
-          word: w,
-          translation: entry ? entry.t : "Custom word",
-          note: entry ? entry.n : "Added manually to your bank.",
-          count: 0
-        });
-        el.manualWord.value = "";
-        updateVocabCounters();
-        renderVocab();
-        renderStory(currentStory);
-        showToast(`Added "${w}" to My Vocab!`);
-      });
-
-      const sendDiscuss = () => {
-        const txt = el.discussInput.value.trim();
-        if (!txt) return;
-        el.discussInput.value = "";
-        addBubble("user", txt);
-        setTimeout(() => {
-          addBubble("tutor", "¡Muy bien! Me gusta mucho tu respuesta en español de España. Intenta usar también una palabra guardada (como ordenador, móvil o zumo) en la siguiente frase.");
-        }, 350);
-      };
-      el.btnSend.addEventListener("click", sendDiscuss);
-      el.discussInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") sendDiscuss();
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!el.popover.classList.contains("hidden") && !el.popover.contains(e.target) && !e.target.classList.contains("word-token")) {
-          closePopover();
+        } catch (e) {
+          statusLine.textContent = "Audio failed to start.";
         }
       });
 
-      // ==================== INITIAL RENDER ====================
-      updateVocabCounters();
-      renderStory(currentStory);
+      btnGenerate.addEventListener("click", () => {
+        stopPlayback();
+        const words = savedVocab.slice(0, 3).map(v => v.word);
+        const w1 = words[0] || "ordenador";
+        const w2 = words[1] || "móvil";
+        const w3 = words[2] || "zumo";
+        currentStory = {
+          title: "Una tarde en la plaza",
+          meta: `Madrid • Recycled words: ${words.join(", ") || "ordenador, móvil, zumo"}`,
+          sentences: [
+            "Cada tarde, Sofía sale de casa y camina hasta la plaza del barrio.",
+            `Lleva su ${w1} en la mochila y mira un mensaje en el ${w2}.`,
+            `Cuando llega, se sienta con amigos para tomar un ${w3} frío y hablar sobre la semana.`,
+            "Todos se ríen porque la calle está muy tranquila hoy.",
+            "Después, quedan para volver a verse mañana por la mañana."
+          ],
+          questions: [
+            "¿Adónde camina Sofía cada tarde?",
+            `¿Qué hace con ${w1} y ${w2}?`,
+            "¿Qué toman ella y sus amigos en la plaza?"
+          ]
+        };
+        currentSentenceIdx = 0;
+        progressBar.style.width = "0%";
+        renderStory();
+        statusLine.textContent = "New story generated using your saved vocabulary.";
+      });
+
+      btnDownload.addEventListener("click", () => {
+        const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "CastellanoFlow.html";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
       renderVocab();
-      updatePlayUI();
+      renderStory();
     });
   </script>
 </body>
